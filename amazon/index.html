@@ -231,11 +231,11 @@ const PAGES = [
   ] },
   { name: 'Balance sheet', icon: 'brief', title: 'Balance sheet', sub: 'How is the balance sheet built, and how liquid is it?', filters: ['fiscal'], rows: [
     { h: 112, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
-      { l: 'Total assets', v: (a) => L(a, 'ta'), f: 'usd', icon: 'brief', note: 'Latest year in view' },
-      { l: 'Total liabilities', v: (a) => L(a, 'tl'), f: 'usd', icon: 'alert', note: 'Latest year in view' },
-      { l: 'Shareholders equity', v: (a) => L(a, 'eq'), f: 'usd', icon: 'up', note: 'Latest year in view' },
+      { l: 'Total assets', m: 'ta', lt: 1, f: 'usd', icon: 'brief', note: 'Latest year in view' },
+      { l: 'Total liabilities', m: 'tl', lt: 1, f: 'usd', icon: 'alert', note: 'Latest year in view' },
+      { l: 'Shareholders equity', m: 'eq', lt: 1, f: 'usd', icon: 'up', note: 'Latest year in view' },
       { l: 'Current ratio', v: (a) => { const c = L(a, 'cl'); return c ? L(a, 'ca') / c : 0; }, f: 'x', icon: 'check', note: 'Current assets ÷ current liabilities' },
-      { l: 'Long-term debt', v: (a) => L(a, 'ltd'), f: 'usd', icon: 'dollar', note: 'Excluding lease liabilities' },
+      { l: 'Long-term debt', m: 'ltd', lt: 1, f: 'usd', icon: 'dollar', note: 'Excluding lease liabilities' },
     ] }] },
     { h: 230, cells: [{ t: 'chart', kind: 'line', cube: 'fin', dim: 'fiscal', m: 'ta', legend: 'Total assets', series2: { m: 'eq', label: 'Shareholders equity' }, w: 1, title: 'Assets and equity', icon: 'brief', sub: 'five fiscal years, USD', fmt: 'usd' }] },
     { h: 250, cells: [
@@ -249,9 +249,9 @@ const PAGES = [
   ] },
   { name: 'Cash flow', icon: 'pulse', title: 'Cash flow', sub: 'How much of the profit turned into cash, and what did investment take?', filters: ['fiscal'], rows: [
     { h: 112, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
-      { l: 'Operating cash flow', v: (a) => L(a, 'ocf'), f: 'usd', icon: 'pulse', note: 'Latest year in view' },
-      { l: 'Capital expenditure', v: (a) => L(a, 'capex'), f: 'usd', icon: 'wrench', note: 'Purchases of property and equipment' },
-      { l: 'Free cash flow', v: (a) => L(a, 'fcf'), f: 'usd', icon: 'cash', note: 'Operating cash less capex' },
+      { l: 'Operating cash flow', m: 'ocf', lt: 1, f: 'usd', icon: 'pulse', note: 'Latest year in view' },
+      { l: 'Capital expenditure', m: 'capex', lt: 1, f: 'usd', icon: 'wrench', note: 'Purchases of property and equipment' },
+      { l: 'Free cash flow', m: 'fcf', lt: 1, f: 'usd', icon: 'cash', note: 'Operating cash less capex' },
       { l: 'FCF margin', v: (a) => { const r = L(a, 'rev'); return r ? L(a, 'fcf') / r : 0; }, f: 'pct', icon: 'pct', note: 'Free cash flow ÷ net sales' },
       { l: 'FCF conversion', v: (a) => { const n = L(a, 'ni'); return n ? L(a, 'fcf') / n : 0; }, f: 'pct', icon: 'check', note: 'Free cash flow ÷ net income' },
     ] }] },
@@ -383,6 +383,7 @@ CFG.pages = PAGES;
     pct0: (v) => v == null || !isFinite(v) ? '–' : (v * 100).toFixed(0) + '%',
     usd: (v) => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : Math.abs(v) >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : Math.abs(v) >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : Math.abs(v) >= 1e3 ? '$' + (v / 1e3).toFixed(0) + 'K' : '$' + Math.round(v).toLocaleString('en-US'),
     usd2: (v) => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : Math.abs(v) >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : Math.abs(v) >= 1e6 ? '$' + (v / 1e6).toFixed(0) + 'M' : '$' + Math.round(v).toLocaleString('en-US'),
+    x: (v) => v == null || !isFinite(v) ? '–' : v.toFixed(2) + 'x',
     dec1: (v) => v == null || !isFinite(v) ? '–' : v.toFixed(1),
     dec2: (v) => v == null || !isFinite(v) ? '–' : v.toFixed(2),
     raw: (v) => v == null ? '–' : typeof v === 'number' ? (isFinite(v) ? String(v) : '–') : String(v),
