@@ -77,9 +77,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070F;font-family:'I
 .nt u{position:absolute;right:13px;top:12px;font-size:10px;color:#8FA1C6;text-decoration:none;font-weight:700;letter-spacing:.04em}
 .tbw{flex:1;min-height:0;overflow:hidden}
 .tb{width:100%;border-collapse:collapse;font-size:11.5px}
-.tb th{text-align:right;font-weight:700;color:#8FA1C6;font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.12)}
+.tb th{text-align:right;font-weight:700;color:#8FA1C6;font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:calc(5px * var(--ts,1)) 6px;border-bottom:1px solid rgba(255,255,255,.12)}
 .tb th:first-child,.tb td:first-child{text-align:left}
-.tb td{padding:5px 6px;text-align:right;border-bottom:1px solid rgba(255,255,255,.06);font-variant-numeric:tabular-nums}
+.tb td{padding:calc(5px * var(--ts,1)) 6px;text-align:right;border-bottom:1px solid rgba(255,255,255,.06);font-variant-numeric:tabular-nums}
 .tb tbody tr:hover td{background:rgba(255,255,255,.04)}
 .nbox{width:100%;border-radius:16px;padding:14px 18px;background:linear-gradient(160deg,color-mix(in srgb,var(--b) 12%,rgba(20,29,54,.92)),rgba(10,16,32,.92));border:1px solid rgba(255,255,255,.10);border-left:5px solid var(--b);overflow:hidden;animation:in .3s ease-out both}
 .nbox h4{margin:0 0 8px;font-size:13px;color:#BFEAF7;letter-spacing:.01em}
@@ -334,11 +334,26 @@ CFG.pages = PAGES;
     pct0: (v) => v == null || !isFinite(v) ? '–' : (v * 100).toFixed(0) + '%',
     usd: (v) => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : Math.abs(v) >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : Math.abs(v) >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : Math.abs(v) >= 1e3 ? '$' + (v / 1e3).toFixed(0) + 'K' : '$' + Math.round(v).toLocaleString('en-US'),
     usd2: (v) => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : Math.abs(v) >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : Math.abs(v) >= 1e6 ? '$' + (v / 1e6).toFixed(0) + 'M' : '$' + Math.round(v).toLocaleString('en-US'),
+    inr: (v) => v == null || !isFinite(v) ? '\u2013' : Math.abs(v) >= 1e7 ? '\u20b9' + (v / 1e7).toFixed(2) + 'Cr' : Math.abs(v) >= 1e5 ? '\u20b9' + (v / 1e5).toFixed(1) + 'L' : Math.abs(v) >= 1e3 ? '\u20b9' + (v / 1e3).toFixed(0) + 'K' : '\u20b9' + Math.round(v).toLocaleString('en-IN'),
+    inr0: (v) => v == null || !isFinite(v) ? '\u2013' : '\u20b9' + Math.round(v).toLocaleString('en-IN'),
+    x: (v) => v == null || !isFinite(v) ? '–' : v.toFixed(2) + 'x',
     dec1: (v) => v == null || !isFinite(v) ? '–' : v.toFixed(1),
     dec2: (v) => v == null || !isFinite(v) ? '–' : v.toFixed(2),
     raw: (v) => v == null ? '–' : typeof v === 'number' ? (isFinite(v) ? String(v) : '–') : String(v),
   };
   const f = (k) => FMT[k] || FMT.money;
+
+  function niceMax(v) {
+    if (!isFinite(v) || v <= 0) return 1;
+    const raw = v * 1.08;
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    for (let i = 0; i < steps.length; i++) {
+      const cand = steps[i] * mag;
+      if (cand >= raw && Math.abs(cand / 4 - Math.round(cand / 4)) < 1e-9) return cand;
+    }
+    return Math.ceil(raw / 4) * 4;
+  }
 
   function dimLabel(dim, v) {
     if (dim === 'ym' && /^\d{4}-\d{2}$/.test(v)) return MN[+v.slice(5, 7) - 1] + " '" + v.slice(2, 4);
@@ -416,7 +431,7 @@ CFG.pages = PAGES;
     let max = 0, min = 0;
     o.series.forEach((s) => s.vals.forEach((v) => { if (v > max) max = v; if (v < min) min = v; }));
     if (o.yMax) max = o.yMax;
-    max = max * 1.08 || 1;
+    max = max > 0 ? niceMax(max) : 1;
     const Y = (v) => pt + H - ((v - min) / (max - min)) * H;
     const n = o.labels.length;
     const X = (i) => pl + (n === 1 ? W / 2 : (i / (n - 1)) * W);
@@ -442,7 +457,7 @@ CFG.pages = PAGES;
     const w = el.clientWidth, h = el.clientHeight, pl = 46, pr = 10, pt = 10, pb = 26;
     const W = w - pl - pr, H = h - pt - pb;
     const n = o.labels.length;
-    let max = Math.max.apply(null, o.vals.concat(o.vals2 || [0])) * 1.1 || 1;
+    let max = niceMax(Math.max.apply(null, o.vals.concat(o.vals2 || [0])) || 1);
     const Y = (v) => pt + H - (v / max) * H;
     const slot = W / Math.max(1, n), bw = Math.max(3, Math.min(34, slot * (o.vals2 ? 0.34 : 0.6)));
     let s = '';
@@ -452,6 +467,11 @@ CFG.pages = PAGES;
       const x1 = o.vals2 ? cx - bw - 1 : cx - bw / 2;
       s += '<rect class="bar" x="' + x1.toFixed(1) + '" y="' + Y(o.vals[i]).toFixed(1) + '" width="' + bw + '" height="' + Math.max(0, pt + H - Y(o.vals[i])).toFixed(1) + '" rx="3" fill="' + (o.colors ? o.colors[i % o.colors.length] : C.a) + '" style="animation-delay:' + (i * 0.035).toFixed(2) + 's"/>';
       if (o.vals2) s += '<rect class="bar" x="' + (cx + 1).toFixed(1) + '" y="' + Y(o.vals2[i]).toFixed(1) + '" width="' + bw + '" height="' + Math.max(0, pt + H - Y(o.vals2[i])).toFixed(1) + '" rx="3" fill="rgba(255,255,255,.30)" style="animation-delay:' + (i * 0.035 + 0.06).toFixed(2) + 's"/>';
+      if (n <= 12) {
+        const neg = o.vals[i] < 0;
+        const vy = neg ? Math.min(h - 4, pt + H + 12) : Math.max(pt + 9, Y(o.vals[i]) - 5);
+        s += '<text x="' + (o.vals2 ? (cx - bw / 2) : cx).toFixed(1) + '" y="' + vy.toFixed(1) + '" text-anchor="middle" font-size="9.6" font-weight="700" fill="' + (neg ? C.mut : C.ink) + '">' + esc(f(o.fmt)(o.vals[i])) + '</text>';
+      }
       if (n <= 18) {
         s += '<text x="' + cx.toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="9.4" fill="' + C.mut + '">' + esc(String(l).length > 13 ? String(l).slice(0, 12) + '…' : l) + '</text>';
       }
@@ -502,7 +522,7 @@ CFG.pages = PAGES;
     const w = el.clientWidth, h = el.clientHeight, pl = 46, pr = 10, pt = 10, pb = 24;
     const W = w - pl - pr, H = h - pt - pb, n = o.items.length;
     const tots = o.items.map((it) => it.parts.reduce((a, b) => a + b.v, 0));
-    const max = Math.max.apply(null, tots) * 1.1 || 1;
+    const max = niceMax(Math.max.apply(null, tots) || 1);
     const slot = W / Math.max(1, n), bw = Math.max(4, Math.min(38, slot * 0.6));
     let s = '';
     for (let t = 0; t <= 4; t++) { const v = (max * t) / 4, y = pt + H - (v / max) * H; s += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,.07)"/><text x="' + (pl - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="' + C.mut + '">' + f(o.fmt)(v) + '</text>'; }
@@ -573,7 +593,7 @@ CFG.pages = PAGES;
       g = nn.map((x, i) => ({ k: x.k, key: x.key, v: dd[i] && dd[i].v ? x.v / dd[i].v : 0 }));
     } else g = a.group(block.dim, block.m, { sort: 'dim' });
     if (o.sort === 'desc') g = g.slice().sort((x, y) => y.v - x.v);
-    if (o.top) g = g.slice().sort((x, y) => y.v - x.v).slice(0, o.top);
+    if (o.top) g = (o.sort === 'dim' ? g : g.slice().sort((x, y) => y.v - x.v)).slice(0, o.top);
     return g;
   }
 
@@ -602,7 +622,7 @@ CFG.pages = PAGES;
       block._draw = (el) => lineChart(el, { uid: ++uid, labels, series, fmt: fmtK });
       if (block.ly || block.series2) inner += '<div class="lg"><span><i style="background:' + C.a + '"></i>' + esc(block.legend || 'Current') + '</span><span><i style="background:rgba(255,255,255,.45)"></i>' + esc(block.series2 ? block.series2.label : (block.legend || 'Same period last year')) + '</span></div>';
     } else if (block.kind === 'col') {
-      const g = grouped(a, block, { top: block.top || 12, sort: block.dim === 'ym' ? 'dim' : (block.sort || 'desc') });
+      const g = grouped(a, block, { top: block.top || 12, sort: block.sort || (block.dim === 'ym' ? 'dim' : 'desc') });
       const labels = g.map((x) => dimLabel(block.dim, x.key));
       inner = '<div class="cv" data-chart="col"></div>';
       block._draw = (el) => colChart(el, { labels, vals: g.map((x) => x.v), fmt: fmtK, colors: block.colors });
@@ -625,7 +645,7 @@ CFG.pages = PAGES;
       block._draw = (el) => stackChart(el, { items, fmt: fmtK });
       inner += '<div class="lg">' + parts.map((p) => '<span><i style="background:' + p.color + '"></i>' + esc(p.label) + '</span>').join('') + '</div>';
     } else if (block.kind === 'table') {
-      const g = a.group(block.dim, block.sortBy || block.m, { top: block.top || 10, sort: 'desc' });
+      const g = a.group(block.dim, block.sortBy || block.m, { top: block.top || 10, sort: block.sort || 'desc' });
       const rows = g.map((x) => {
         const cells = (block.cols || [{ m: block.m, f: fmtK }]).map((c) => c.fn ? c.fn(a, x.k) : f(c.f || fmtK)((a.group(block.dim, c.m || block.m, { only: x.k })[0] || {}).v || 0));
         return '<tr><td>' + esc(dimLabel(block.dim, x.key)) + '</td>' + cells.map((c) => '<td>' + c + '</td>').join('') + '</tr>';
@@ -668,7 +688,7 @@ CFG.pages = PAGES;
   }
   function ctx() {
     const a = activeFilters();
-    if (!a.length) return 'All years and segments in the workbook';
+    if (!a.length) return F.scope || 'All years and segments in the workbook';
     return a.map((x) => { const o = x.opts.find((z) => z.v === st.f[x.k]); return esc(o ? o.l : ''); }).join(' · ');
   }
 
@@ -690,6 +710,19 @@ CFG.pages = PAGES;
     });
     wrap.className = STATIC ? 'noanim' : '';
     wrap.innerHTML = rail() + '<main class="main">' + head() + '<div class="bd">' + body + '</div></main>';
+    // If the declared row heights plus the gaps run past the frame, scale them down together
+    // so the last card never hangs below the bottom edge. Charts are drawn after this, so
+    // every visual is laid out inside its final box.
+    const bdEl = wrap.querySelector('.bd'), rowEls = wrap.querySelectorAll('.rw');
+    if (bdEl && rowEls.length) {
+      const avail = bdEl.clientHeight - 12 * (rowEls.length - 1);
+      let sum = 0;
+      [].forEach.call(rowEls, (el) => { sum += parseFloat(el.style.height) || 0; });
+      if (sum > avail && sum > 0) {
+        const k = avail / sum;
+        [].forEach.call(rowEls, (el) => { el.style.height = (parseFloat(el.style.height) * k).toFixed(1) + 'px'; });
+      }
+    }
     // draw charts after layout
     const cells = wrap.querySelectorAll('.cl');
     let ci = 0;
@@ -699,6 +732,7 @@ CFG.pages = PAGES;
     }));
     countUp();
     fit();
+    autofit();
   }
 
   function countUp() {
@@ -731,6 +765,35 @@ CFG.pages = PAGES;
       [].slice.call(wrap.querySelectorAll('.kv')).forEach((el) => { el.textContent = f(el.dataset.fmt)(+el.dataset.v); });
     }
   });
+
+  // Shrinks table type/padding and KPI text a little when a card is too short for its content,
+  // so a long caption or a fourth table row is never silently cut off.
+  function autofit() {
+    [].slice.call(wrap.querySelectorAll('.tbw')).forEach((el) => {
+      const tb = el.querySelector('.tb');
+      if (!tb) return;
+      const card = el.closest('.vz');
+      const bad = () => (el.scrollHeight - el.clientHeight > 1) || (card && card.scrollHeight - card.clientHeight > 1);
+      let s = 1;
+      tb.style.fontSize = ''; tb.style.removeProperty('--ts');
+      while (s > 0.78 && bad()) {
+        s = Math.round((s - 0.06) * 100) / 100;
+        tb.style.fontSize = (11.5 * s).toFixed(1) + 'px';
+        tb.style.setProperty('--ts', s);
+      }
+    });
+    [].slice.call(wrap.querySelectorAll('.kpi')).forEach((el) => {
+      const kl = el.querySelector('.kl'), kv = el.querySelector('.kv'), ks = el.querySelector('.ks');
+      let s = 1;
+      [kl, kv, ks].forEach((e) => { if (e) e.style.fontSize = ''; });
+      while (s > 0.78 && el.scrollHeight - el.clientHeight > 1) {
+        s = Math.round((s - 0.05) * 100) / 100;
+        if (kl) kl.style.fontSize = (11.5 * s).toFixed(1) + 'px';
+        if (kv) kv.style.fontSize = (24 * s).toFixed(1) + 'px';
+        if (ks) ks.style.fontSize = (9.5 * s).toFixed(1) + 'px';
+      }
+    });
+  }
 
   function fit() {
     const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
