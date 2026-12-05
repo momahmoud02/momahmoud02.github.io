@@ -719,20 +719,35 @@ function fmtMoney(v) {
   }
 
   function countUp() {
+    const els = [].slice.call(wrap.querySelectorAll('.kv'));
+    const exact = (el) => { el.textContent = f(el.dataset.fmt)(+el.dataset.v); };
+    // The exact figure is in the DOM first, so a stalled animation can never leave a partial number on screen.
+    els.forEach(exact);
     if (STATIC) return;
+    if (document.visibilityState && document.visibilityState !== 'visible') return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    wrap.querySelectorAll('.kv').forEach((el) => {
-      const end = +el.dataset.v, fm = f(el.dataset.fmt), pre = '';
+    els.forEach((el) => {
+      const end = +el.dataset.v;
       if (!isFinite(end) || Math.abs(end) < 1000) return;
-      const t0 = performance.now();
+      const fm = f(el.dataset.fmt), t0 = performance.now();
+      let done = false;
+      const finish = () => { if (done) return; done = true; exact(el); };
       const step = (now) => {
-        const u = Math.min(1, (now - t0) / 750), e = 1 - Math.pow(1 - u, 3);
-        el.textContent = pre + fm(end * e);
-        if (u < 1) requestAnimationFrame(step); else el.textContent = pre + fm(end);
+        if (done) return;
+        const u = Math.min(1, (now - t0) / 520);
+        if (u >= 1) { finish(); return; }
+        el.textContent = fm(end * (1 - Math.pow(1 - u, 3)));
+        requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
+      setTimeout(finish, 700);
     });
   }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      [].slice.call(wrap.querySelectorAll('.kv')).forEach((el) => { el.textContent = f(el.dataset.fmt)(+el.dataset.v); });
+    }
+  });
 
   function fit() {
     const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
