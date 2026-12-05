@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tesla Sales Analysis</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#05070F;font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;color:#EAF0FF;-webkit-font-smoothing:antialiased}
+#root{position:fixed;width:1600px;height:900px;transform-origin:top left;background:
+ radial-gradient(820px 420px at 2% -12%,color-mix(in srgb,var(--a) 13%,transparent),transparent 64%),
+ radial-gradient(720px 400px at 103% 112%,color-mix(in srgb,var(--b) 11%,transparent),transparent 62%),
+ linear-gradient(180deg,#080D1B,#04060D)}
+.rail{position:absolute;left:14px;top:14px;width:250px;height:872px;border-radius:22px;padding:16px 14px 14px;display:flex;flex-direction:column;gap:12px;
+ background:linear-gradient(180deg,rgba(22,31,56,.92),rgba(10,16,32,.94));border:1px solid rgba(255,255,255,.10);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.brand{display:flex;gap:11px;align-items:center}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#04121c;flex:none;
+ background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 0 2px rgba(255,255,255,.14),0 8px 22px color-mix(in srgb,var(--a) 40%,transparent)}
+.brand b{font-size:15px;line-height:1.15;display:block;letter-spacing:-.01em}
+.brand span{font-size:10.5px;color:#8FA1C6;display:block;margin-top:2px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{all:unset;cursor:pointer;display:flex;gap:9px;align-items:center;height:31px;padding:0 10px;border-radius:9px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.74);transition:background .15s,color .15s}
+.nav button i{width:20px;height:20px;border-radius:7px;background:rgba(255,255,255,.10);display:grid;place-items:center;flex:none}
+.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav button.on{background:linear-gradient(90deg,color-mix(in srgb,var(--a) 92%,transparent),color-mix(in srgb,var(--b) 82%,transparent));color:#04121c;font-weight:800;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 32%,transparent)}
+.nav button.on i{background:rgba(255,255,255,.55)}
+.sl{display:grid;gap:7px;margin-top:2px}
+.sl h5{margin:0 0 1px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:700}
+.sl label{position:relative;display:block}
+.sl .fi{position:absolute;left:4px;bottom:4px;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;pointer-events:none;z-index:2;color:#EAF6FF;
+ background:color-mix(in srgb,var(--c) 26%,rgba(255,255,255,.06));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--c) 30%,transparent)}
+.sl select{width:100%;height:33px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background-color:rgba(255,255,255,.06);color:#fff;font-size:12px;font-family:inherit;font-weight:600;padding:0 8px 0 38px;appearance:none;cursor:pointer}
+.sl select:hover{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.sl select option{color:#0B1226;background:#fff}
+.rst{all:unset;cursor:pointer;height:31px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;font-weight:700;color:#CFF3FF;
+ border:1px solid color-mix(in srgb,var(--b) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--b) 20%,transparent),color-mix(in srgb,var(--a) 14%,transparent));box-shadow:0 0 16px color-mix(in srgb,var(--b) 22%,transparent)}
+.rst:hover{color:#fff;border-color:var(--b)}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:9px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.me img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px var(--b),0 0 18px color-mix(in srgb,var(--b) 45%,transparent)}
+.me b{font-size:12.5px;display:block;line-height:1.15;color:#fff}
+.me a{text-decoration:none}
+.me span{font-size:10.5px;color:#8FA1C6;display:block;margin-top:2px}
+.main{position:absolute;left:282px;top:14px;width:1304px;height:872px;display:flex;flex-direction:column;gap:12px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;height:74px;flex:none}
+.eb{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--b);margin-bottom:3px}
+.hd h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.02em}
+.hd p{margin:4px 0 0;font-size:12px;color:#8FA1C6;max-width:960px;line-height:1.35}
+.badge{font-size:10.5px;font-weight:700;color:#D7E6FF;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;white-space:nowrap;margin-top:6px}
+.bd{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
+.rw{display:flex;gap:12px;flex:none}
+.cl{min-width:0;display:flex}
+.cl>*{flex:1;min-width:0}
+.vz{display:flex;flex-direction:column;background:linear-gradient(170deg,rgba(24,34,62,.86),rgba(11,17,34,.90));border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.40);overflow:hidden;animation:in .28s ease-out both}
+.vzh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex:none}
+.vzh b{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:7px;letter-spacing:-.01em}
+.vzh em{font-style:normal;font-size:10.5px;color:#8FA1C6;font-weight:600;white-space:nowrap}
+.bi{width:21px;height:21px;border-radius:7px;display:grid;place-items:center;color:var(--b);background:color-mix(in srgb,var(--b) 18%,transparent);border:1px solid color-mix(in srgb,var(--b) 34%,transparent)}
+.cv{flex:1;min-height:0;position:relative}
+.lg{display:flex;gap:14px;font-size:10.5px;color:#8FA1C6;font-weight:600;flex:none;padding-top:4px}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.krow{display:flex;gap:12px;width:100%}
+.kpi{flex:1;min-width:0;position:relative;border-radius:16px;padding:9px 13px 8px 15px;overflow:hidden;color:#fff;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,rgba(18,26,48,.96)),rgba(10,16,32,.96));border:1px solid color-mix(in srgb,var(--c) 34%,rgba(255,255,255,.08));box-shadow:0 14px 30px rgba(0,0,0,.42);animation:in .3s ease-out both}
+.kpi:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 16px var(--c)}
+.kpi:after{content:'';position:absolute;right:-30px;top:-40px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 60%,transparent),transparent 70%);opacity:.35}
+.kic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;background:color-mix(in srgb,var(--c) 55%,rgba(255,255,255,.12));border:1px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--c) 40%,transparent);margin-bottom:6px;position:relative;z-index:1}
+.kpi .kl{font-size:11.5px;font-weight:700;color:#DCE6FA;display:block;position:relative;z-index:1}
+.kpi .kv{font-size:24px;white-space:nowrap;font-weight:800;display:block;letter-spacing:-.02em;margin-top:1px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.kpi .kic{display:block;margin-bottom:1px}
+.kpi .kic svg{width:16px;height:16px}
+.kpi .ks{font-size:9.5px;color:#8FA1C6;display:block;margin-top:1px;position:relative;z-index:1;line-height:1.25}
+.nrow{display:flex;gap:12px;width:100%}
+.nt{all:unset;cursor:pointer;flex:1;min-width:0;position:relative;border-radius:16px;padding:14px;overflow:hidden;
+ background:linear-gradient(170deg,rgba(24,34,62,.86),rgba(11,17,34,.90));border:1px solid rgba(255,255,255,.09);transition:transform .18s,box-shadow .18s,border-color .18s}
+.nt:before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:var(--c);box-shadow:0 0 14px var(--c)}
+.nt:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 18px 36px color-mix(in srgb,var(--c) 24%,transparent)}
+.nt i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;background:color-mix(in srgb,var(--c) 52%,rgba(255,255,255,.10));border:1px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--c) 38%,transparent)}
+.nt b{display:block;font-size:13.5px;margin-top:9px;font-weight:700}
+.nt span{display:block;font-size:11px;color:#93A4C8;margin-top:3px;line-height:1.35}
+.nt strong{display:block;font-size:17px;margin-top:7px;color:color-mix(in srgb,var(--c) 72%,#fff);font-weight:800}
+.nt u{position:absolute;right:13px;top:12px;font-size:10px;color:#8FA1C6;text-decoration:none;font-weight:700;letter-spacing:.04em}
+.tbw{flex:1;min-height:0;overflow:hidden}
+.tb{width:100%;border-collapse:collapse;font-size:11.5px}
+.tb th{text-align:right;font-weight:700;color:#8FA1C6;font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:calc(5px * var(--ts,1)) 6px;border-bottom:1px solid rgba(255,255,255,.12)}
+.tb th:first-child,.tb td:first-child{text-align:left}
+.tb td{padding:calc(5px * var(--ts,1)) 6px;text-align:right;border-bottom:1px solid rgba(255,255,255,.06);font-variant-numeric:tabular-nums}
+.tb tbody tr:hover td{background:rgba(255,255,255,.04)}
+.nbox{width:100%;border-radius:16px;padding:14px 18px;background:linear-gradient(160deg,color-mix(in srgb,var(--b) 12%,rgba(20,29,54,.92)),rgba(10,16,32,.92));border:1px solid rgba(255,255,255,.10);border-left:5px solid var(--b);overflow:hidden;animation:in .3s ease-out both}
+.nbox h4{margin:0 0 8px;font-size:13px;color:#BFEAF7;letter-spacing:.01em}
+.nbox p{margin:0 0 7px;font-size:12px;line-height:1.5;color:#C9D6F0}
+.nbox p b{color:#fff}
+@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:dr .85s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes up{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rt{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.barx{transform-box:fill-box;transform-origin:left;animation:rt .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ar{from{stroke-dasharray:0 var(--ci)}to{stroke-dasharray:var(--da) var(--ci)}}
+.arc{animation:ar .7s ease-out both}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+.fd{animation:fd .3s .45s ease-out both}
+@media (prefers-reduced-motion:reduce){#root *{animation:none!important}.dr{stroke-dashoffset:0}}
+.noanim *{animation:none!important;transition:none!important}
+.noanim .dr{stroke-dashoffset:0}
+.noanim .bar,.noanim .barx{transform:none}
+.noanim .arc{stroke-dasharray:var(--da) var(--ci)}
+.noanim .fd{opacity:1}
+</style></head>
+<body><div id="root" style="--a:#E82127;--b:#38BDF8"></div>
+<script>const IC = {
+  up: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  flame: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.2 1.4.9 2.2 1.8 2.6C10.5 8.5 11 5.5 12 3z"/>',
+  gauge: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1"/>',
+  drop: '<path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.200 12 3 12 3z"/>',
+  clip: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
+  wrench: '<path d="M14.700 6.300a4 4 0 0 0-5.400 5.400L3 18l3 3 6.300-6.300a4 4 0 0 0 5.400-5.400l-2.600 2.600-2.400-.6-.6-2.400z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  stack: '<path d="M3 8l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 14l6 5M15 14l-6 5"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
+  leaf: '<path d="M5 19C5 10 10 5 20 4c0 10-4 15-12 15z"/><path d="M5 19c2-5 5-8 9-10"/>',
+  cloud: '<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.500 4 4 0 0 1 17 18z"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  dollar: '<circle cx="12" cy="12" r="9"/><path d="M14.500 9a2.500 2 0 0 0-2.500-1.500c-1.500 0-2.500.8-2.500 2s1 1.700 2.500 2 2.500.8 2.500 2-1 2-2.500 2A2.600 2 0 0 1 9.500 15M12 6v1.500M12 16.500V18"/>',
+  truck: '<path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="7" cy="18" r="1.800"/><circle cx="17" cy="18" r="1.800"/>',
+  pct: '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.500"/><circle cx="17" cy="17" r="2.500"/>',
+  tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/>',
+};
+IC.home='<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>';
+IC.cal='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>';IC.pie='<path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 1 1 9 3.5"/>';IC.pin='<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>';IC.layers='<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>';IC.rst='<path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/>';
+IC.factory='<path d="M3 21V10l6 4v-4l6 4V6h3v15z"/><path d="M3 21h18"/>';
+
+Object.assign(IC,{
+cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.500a3.500 3.500 0 0 1 0 7M18 14c2.200.7 3.500 2.600 3.500 6"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+box:'<path d="M3 7.500l9-4.500 9 4.500v9l-9 4.500-9-4.500z"/><path d="M3 7.500l9 4.500 9-4.500M12 12v9"/>',
+bank:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.500 10v8M14.500 10v8M19 10v8M3 20h18"/>',
+store:'<path d="M4 9l1.500-5h13L20 9"/><path d="M4 9a3 3 0 0 0 5.300 1.900A3 3 0 0 0 14.700 11 3 3 0 0 0 20 9"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/>',
+bars:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+cup:'<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 9h2a2.500 2.500 0 0 1 0 5h-2M8 3v2M12 3v2"/>',
+car:'<path d="M3 15l2-6h14l2 6v4h-3v-2H6v2H3z"/><circle cx="7.500" cy="14" r="1"/><circle cx="16.500" cy="14" r="1"/>',
+chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',
+star:'<path d="M12 3l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8z"/>',
+heart:'<path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/>',
+phone:'<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/>',
+ship:'<path d="M3 17l2 3h14l2-3z"/><path d="M5 17l1-6h12l1 6M12 4v7M12 4l4 3-4 1"/>',
+plane:'<path d="M2 12l20-8-6 16-4-6z"/><path d="M12 14l-2 6"/>',
+route:'<circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="6" r="2.500"/><path d="M8.500 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.500"/>',
+rows:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.800 1.800M17.200 17.200L19 19M5 19l1.800-1.800M17.200 6.800L19 5"/>',
+bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+pulse:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6"/>',
+cash:'<rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.800"/><path d="M6 9v.1M18 15v.1"/>',
+food:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>',
+bolt2:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'
+});
+
+window.IC=IC;</script>
+<script>const DATA={"dims":{"model":["Model S","Model X"],"ctry":["United States","Germany","Australia"],"pay":["Cash purchase","Deposit"],"yr":["2016","2017"],"mo":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"q":["Q1","Q2","Q3","Q4"],"ym":["Jan 2016","Feb 2016","Mar 2016","Apr 2016","May 2016","Jun 2016","Jul 2016","Aug 2016","Sep 2016","Oct 2016","Nov 2016","Dec 2016","Jan 2017","Feb 2017","Mar 2017","Apr 2017","May 2017","Jun 2017","Jul 2017","Aug 2017","Sep 2017","Oct 2017","Nov 2017","Dec 2017"]},"cubes":{"car":{"d":["model","ctry","pay","yr","mo","q","ym"],"m":["cars","price","gp","cash","dep"],"r":[[0,0,1,0,0,0,0,685,51334000.0,15972805.59,0,685],[0,0,0,0,0,0,0,543,40556100.0,13310508.73,543,0],[0,1,0,0,0,0,0,136,10130700.0,2015902.71,136,0],[0,1,1,0,0,0,0,155,11884500.0,2684750.84,0,155],[0,0,1,0,1,0,1,654,48867800.0,15329748.41,0,654],[0,0,0,0,1,0,1,550,40839500.0,13235043.29,550,0],[0,1,1,0,1,0,1,160,12298500.0,2697827.34,0,160],[0,1,0,0,1,0,1,175,13110000.0,2564679.35,175,0],[0,2,1,0,1,0,1,33,2347100.0,481854.55,0,33],[0,2,0,0,1,0,1,38,2686600.0,524305.45,38,0],[0,0,1,0,2,0,2,621,46332700.0,14466558.8,0,621],[0,0,0,0,2,0,2,463,34286600.0,10352149.13,463,0],[0,1,1,0,2,0,2,80,6219000.0,1458572.77,0,80],[0,1,0,0,2,0,2,85,6361500.0,1368111.7,85,0],[1,0,1,0,2,0,2,880,66578000.0,21298712.51,0,880],[1,0,0,0,2,0,2,783,59316000.0,19952766.03,783,0],[1,1,0,0,2,0,2,265,20084000.0,3964250.93,265,0],[1,1,1,0,2,0,2,279,21096000.0,4676302.9,0,279],[0,2,1,0,2,0,2,62,4414900.0,933338.64,0,62],[0,2,0,0,2,0,2,53,3747100.0,736128.61,53,0],[1,0,1,0,3,1,3,885,66912000.0,21512630.47,0,885],[1,0,0,0,3,1,3,790,59936000.0,19684711.56,790,0],[0,0,1,0,3,1,3,638,47688100.0,14673975.96,0,638],[0,1,1,0,3,1,3,130,9966000.0,2244272.29,0,130],[0,1,0,0,3,1,3,117,8720900.0,1741504.85,117,0],[0,0,0,0,3,1,3,481,35932200.0,11257236.07,481,0],[1,1,1,0,3,1,3,246,18624000.0,4192280.14,0,246],[1,1,0,0,3,1,3,254,19198000.0,3874675.23,254,0],[1,2,1,0,3,1,3,44,3328000.0,703493.81,0,44],[1,2,0,0,3,1,3,52,3890000.0,761142.33,52,0],[1,0,1,0,4,1,4,851,64384000.0,20617600.51,0,851],[1,0,0,0,4,1,4,761,57682000.0,19108726.04,761,0],[0,0,0,0,4,1,4,452,33639400.0,10690877.98,452,0],[0,2,1,0,4,1,4,61,4354700.0,936815.57,0,61],[0,2,0,0,4,1,4,55,3888500.0,765070.58,55,0],[0,0,1,0,4,1,4,609,45589800.0,14365539.14,0,609],[0,0,1,0,5,1,5,730,54387000.0,17222639.68,0,730],[0,0,0,0,5,1,5,591,44070200.0,14642212.81,591,0],[0,1,1,0,5,1,5,134,10298300.0,2331810.41,0,134],[0,1,0,0,5,1,5,139,10459300.0,2170698.26,139,0],[1,0,1,0,5,1,5,789,59706000.0,18833962.03,0,789],[1,0,0,0,5,1,5,670,50726000.0,15914327.85,670,0],[1,1,1,0,5,1,5,237,17940000.0,4007526.4,0,237],[1,1,0,0,5,1,5,225,17052000.0,3345499.78,225,0],[0,2,1,0,5,1,5,65,4623500.0,960470.82,0,65],[0,2,0,0,5,1,5,53,3747100.0,740622.12,53,0],[1,2,0,0,5,1,5,57,4272000.0,836852.33,57,0],[1,0,1,0,6,2,6,863,65314000.0,21214629.15,0,863],[1,0,0,0,6,2,6,802,60806000.0,20099345.62,802,0],[0,0,0,0,6,2,6,470,34980500.0,10815652.7,470,0],[0,0,1,0,6,2,6,664,49552800.0,15075954.86,0,664],[0,1,0,0,6,2,6,134,10051300.0,1992306.48,134,0],[0,1,1,0,6,2,6,101,7820700.0,1817071.5,0,101],[1,1,1,0,6,2,6,265,20042000.0,4475406.1,0,265],[1,1,0,0,6,2,6,225,17046000.0,3473010.69,225,0],[0,2,1,0,6,2,6,84,5991300.0,1273851.46,0,84],[0,2,0,0,6,2,6,77,5443900.0,1068324.19,77,0],[0,0,1,0,7,2,7,736,55167200.0,18257000.48,0,736],[0,0,0,0,7,2,7,621,46318200.0,15438614.28,621,0],[0,1,1,0,7,2,7,145,11173000.0,2665975.32,0,145],[0,1,0,0,7,2,7,143,10745600.0,2260963.71,143,0],[1,1,0,0,7,2,7,215,16306000.0,3157835.56,215,0],[1,0,1,0,7,2,7,763,57752000.0,17618555.0,0,763],[1,0,0,0,7,2,7,623,47242000.0,14939042.79,623,0],[1,1,1,0,7,2,7,226,17108000.0,3703388.95,0,226],[1,2,1,0,7,2,7,64,4826000.0,1015754.79,0,64],[1,2,0,0,7,2,7,73,5456000.0,1074638.22,73,0],[1,1,1,0,8,2,8,250,18944000.0,4098697.15,0,250],[1,0,1,0,8,2,8,718,54344000.0,18184616.23,0,718],[1,0,1,0,9,3,9,740,56002000.0,19308388.86,0,740],[1,0,0,0,9,3,9,627,47544000.0,16452786.98,627,0],[1,1,1,0,9,3,9,200,15142000.0,3484117.71,0,200],[1,1,0,0,9,3,9,209,15820000.0,3249262.41,209,0],[1,0,0,0,10,3,10,585,44328000.0,15338965.2,585,0],[1,0,1,0,10,3,10,724,54776000.0,18377016.74,0,724],[1,1,0,0,10,3,10,164,12418000.0,2610012.92,164,0],[1,1,1,0,10,3,10,159,12036000.0,2871727.52,0,159],[1,2,1,0,10,3,10,72,5424000.0,1152030.45,0,72],[1,2,0,0,10,3,10,81,6060000.0,1186882.59,81,0],[1,0,1,0,11,3,11,800,60628000.0,18097907.98,0,800],[1,0,0,0,11,3,11,627,47574000.0,14418719.28,627,0],[1,1,1,0,11,3,11,167,12694000.0,2640917.7,0,167],[1,1,0,0,11,3,11,191,14434000.0,2596366.72,191,0],[1,2,1,0,11,3,11,77,5812000.0,1229577.82,0,77],[1,2,0,0,11,3,11,81,6060000.0,1191723.3,81,0],[1,0,1,0,0,0,0,647,48922000.0,15487930.04,0,647],[1,0,0,0,0,0,0,564,42792000.0,13515198.9,564,0],[1,1,1,0,0,0,0,164,12406000.0,2788609.54,0,164],[1,1,0,0,0,0,0,174,13146000.0,2650733.74,174,0],[1,2,1,0,0,0,0,39,2952000.0,605798.3,0,39],[1,2,0,0,0,0,0,40,2984000.0,591705.48,40,0],[1,0,1,0,1,0,1,794,60154000.0,18553227.21,0,794],[1,0,0,0,1,0,1,653,49498000.0,15492909.52,653,0],[1,1,1,0,1,0,1,172,13004000.0,2994773.78,0,172],[1,1,0,0,1,0,1,136,10322000.0,2190211.52,136,0],[1,2,1,0,1,0,1,72,5418000.0,1150615.09,0,72],[1,2,0,0,1,0,1,62,4630000.0,914174.91,62,0],[0,2,1,0,3,1,3,73,5199600.0,1087313.92,0,73],[0,2,0,0,3,1,3,57,4029900.0,797008.46,57,0],[0,1,1,0,4,1,4,164,12592800.0,2710632.11,0,164],[0,1,0,0,4,1,4,165,12359500.0,2382659.88,165,0],[1,1,0,0,4,1,4,176,13342000.0,2798639.55,176,0],[1,1,1,0,4,1,4,194,14656000.0,3427769.62,0,194],[0,2,1,0,7,2,7,53,3775100.0,789946.99,0,53],[0,2,0,0,7,2,7,39,2757300.0,548643.58,39,0],[1,0,0,0,8,2,8,614,46576000.0,15564891.67,614,0],[1,1,0,0,8,2,8,241,18242000.0,3503947.46,241,0],[0,1,1,0,8,2,8,115,8850000.0,2158609.13,0,115],[0,1,0,0,8,2,8,103,7761100.0,1729987.44,103,0],[0,0,1,0,8,2,8,701,52409200.0,15916486.57,0,701],[0,0,0,0,8,2,8,544,40592300.0,12897534.1,544,0],[0,2,1,0,8,2,8,88,6270600.0,1334488.97,0,88],[0,2,0,0,8,2,8,69,4878300.0,969294.71,69,0],[0,0,1,0,9,3,9,695,51951000.0,14917176.68,0,695],[0,0,0,0,9,3,9,549,40718800.0,12158157.62,549,0],[0,2,1,0,9,3,9,53,3771600.0,785212.59,0,53],[0,2,0,0,9,3,9,49,3464300.0,684235.79,49,0],[0,0,1,0,10,3,10,728,54258100.0,16215588.45,0,728],[0,0,0,0,10,3,10,599,44548300.0,13356768.4,599,0],[0,1,1,0,10,3,10,200,15228500.0,3256303.03,0,200],[0,1,0,0,10,3,10,186,13917700.0,2663099.74,186,0],[0,2,1,0,10,3,10,45,3192000.0,656629.56,0,45],[0,2,0,0,10,3,10,30,2121000.0,422148.73,30,0],[0,0,1,0,11,3,11,669,50459300.0,17319801.03,0,669],[0,0,0,0,11,3,11,599,44986300.0,15753082.29,599,0],[0,1,1,0,11,3,11,202,15559400.0,3743986.17,0,202],[0,1,0,0,11,3,11,169,12660300.0,2804904.42,169,0],[1,2,1,0,2,0,2,55,4142000.0,862448.1,0,55],[1,2,0,0,2,0,2,56,4180000.0,823699.28,56,0],[1,2,1,0,4,1,4,56,4228000.0,863871.65,0,56],[1,2,0,0,4,1,4,55,4106000.0,807769.09,55,0],[1,2,1,0,5,1,5,52,3926000.0,834815.4,0,52],[1,2,1,0,6,2,6,33,2490000.0,506469.4,0,33],[1,2,0,0,6,2,6,32,2386000.0,472504.47,32,0],[0,1,1,0,9,3,9,163,12405100.0,2716624.03,0,163],[0,1,0,0,9,3,9,138,10336100.0,2027948.31,138,0],[1,2,1,0,9,3,9,61,4604000.0,976837.99,0,61],[1,2,0,0,9,3,9,48,3600000.0,712832.61,48,0],[0,2,0,0,11,3,11,30,2121000.0,417523.88,30,0],[0,2,1,0,11,3,11,40,2852500.0,601478.06,0,40],[0,2,0,0,0,0,0,47,3322900.0,655293.82,47,0],[0,2,1,0,0,0,0,63,4503100.0,964610.39,0,63],[1,2,1,0,8,2,8,26,1954000.0,395254.47,0,26],[1,2,0,0,8,2,8,27,2016000.0,394282.85,27,0],[0,0,1,1,0,0,12,613,45787600.0,14278984.53,0,613],[0,0,0,1,0,0,12,512,37973400.0,12001892.6,512,0],[0,1,0,1,0,0,12,141,10518200.0,2057375.95,141,0],[0,1,1,1,0,0,12,170,13051500.0,2909682.39,0,170],[0,0,1,1,1,0,13,636,47596200.0,15306120.97,0,636],[1,0,1,1,1,0,13,816,61770000.0,18708889.05,0,816],[1,0,0,1,1,0,13,656,49744000.0,15822016.24,656,0],[1,1,1,1,1,0,13,163,12314000.0,2721423.54,0,163],[1,1,0,1,1,0,13,154,11660000.0,2326242.39,154,0],[0,0,0,1,1,0,13,546,40620700.0,12898888.51,546,0],[0,2,1,1,1,0,13,44,3138800.0,672752.11,0,44],[0,2,0,1,1,0,13,41,2898700.0,566969.6,41,0],[0,0,1,1,2,0,14,625,46726000.0,14457870.91,0,625],[0,0,0,1,2,0,14,529,39270800.0,12355931.4,529,0],[1,0,1,1,2,0,14,825,62436000.0,20408710.78,0,825],[1,1,1,1,2,0,14,198,14982000.0,3299157.79,0,198],[1,1,0,1,2,0,14,207,15684000.0,3101177.99,207,0],[1,0,0,1,2,0,14,705,53466000.0,17816615.85,705,0],[0,2,1,1,2,0,14,46,3280200.0,680413.33,0,46],[0,2,0,1,2,0,14,44,3110800.0,606506.51,44,0],[0,0,1,1,3,1,15,677,50669400.0,16250562.87,0,677],[0,0,0,1,3,1,15,583,43046600.0,13736870.18,583,0],[0,1,1,1,3,1,15,181,13871200.0,3092571.42,0,181],[0,1,0,1,3,1,15,170,12680500.0,2381194.03,170,0],[1,0,1,1,3,1,15,796,60320000.0,18735164.59,0,796],[1,0,0,1,3,1,15,664,50342000.0,16311660.28,664,0],[1,1,1,1,3,1,15,195,14730000.0,3338175.08,0,195],[1,1,0,1,3,1,15,197,14926000.0,3217903.62,197,0],[0,2,1,1,3,1,15,65,4676000.0,1153765.34,0,65],[0,2,0,1,3,1,15,65,4645000.0,1031796.4,65,0],[0,0,1,1,4,1,16,683,51554600.0,16939416.5,0,683],[0,0,0,1,4,1,16,528,39545600.0,13167295.83,528,0],[1,0,0,1,4,1,16,669,50700000.0,16140111.07,669,0],[1,0,1,1,4,1,16,754,57038000.0,17526682.67,0,754],[1,2,1,1,4,1,16,85,6410000.0,1527307.31,0,85],[1,2,0,1,4,1,16,85,6356000.0,1328506.73,85,0],[1,0,1,1,5,1,17,779,58966000.0,19229927.41,0,779],[1,0,0,1,5,1,17,600,45522000.0,15025431.12,600,0],[1,1,1,1,5,1,17,200,15136000.0,3214410.15,0,200],[1,1,0,1,5,1,17,218,16504000.0,3164750.33,218,0],[0,0,1,1,5,1,17,730,54476500.0,16379908.62,0,730],[0,0,0,1,5,1,17,662,49290900.0,15295119.75,662,0],[0,1,1,1,5,1,17,177,13582400.0,3252811.97,0,177],[0,1,0,1,5,1,17,153,11504100.0,2496680.0,153,0],[0,2,1,1,5,1,17,44,3165300.0,754103.97,0,44],[0,2,0,1,5,1,17,60,4301500.0,1003842.96,60,0],[0,0,1,1,6,2,18,633,47374600.0,13947246.5,0,633],[0,0,0,1,6,2,18,528,39245600.0,11451349.58,528,0],[1,0,0,1,6,2,18,736,55838000.0,19004011.46,736,0],[1,0,1,1,6,2,18,890,67336000.0,22042774.87,0,890],[1,1,1,1,6,2,18,141,10662000.0,2357835.32,0,141],[1,1,0,1,6,2,18,183,13842000.0,2810066.77,183,0],[0,2,1,1,6,2,18,29,2107300.0,534340.3,0,29],[0,2,0,1,6,2,18,50,3589500.0,840984.75,50,0],[0,0,1,1,7,2,19,672,50458900.0,16256418.47,0,672],[0,0,0,1,7,2,19,552,41280400.0,13052800.08,552,0],[1,0,1,1,7,2,19,813,61548000.0,19108746.89,0,813],[1,1,1,1,7,2,19,225,17010000.0,3808201.82,0,225],[1,1,0,1,7,2,19,221,16774000.0,3393978.68,221,0],[1,0,0,1,7,2,19,673,50978000.0,16697562.93,673,0],[0,2,1,1,7,2,19,43,3109100.0,805907.63,0,43],[0,2,0,1,7,2,19,45,3210000.0,777436.77,45,0],[0,1,0,1,8,2,20,216,16173200.0,3060715.25,216,0],[0,1,1,1,8,2,20,235,17916000.0,3813741.19,0,235],[0,0,1,1,8,2,20,582,43715400.0,14106820.41,0,582],[0,0,1,1,9,3,21,589,44196300.0,14603132.0,0,589],[0,0,0,1,9,3,21,540,40283000.0,13028820.81,540,0],[0,1,1,1,9,3,21,162,12463400.0,2911258.95,0,162],[0,1,0,1,9,3,21,146,10853200.0,2211803.75,146,0],[0,0,0,1,10,3,22,587,44129400.0,14639627.6,587,0],[0,0,1,1,10,3,22,555,41858000.0,14485156.25,0,555],[0,1,1,1,10,3,22,172,13351900.0,3369283.3,0,172],[0,1,0,1,10,3,22,131,9759700.0,2356732.72,131,0],[0,2,1,1,10,3,22,33,2347100.0,483352.15,0,33],[0,2,0,1,10,3,22,47,3322900.0,653796.22,47,0],[1,2,0,1,10,3,22,51,3822000.0,751079.19,51,0],[1,0,1,1,10,3,22,767,58072000.0,17022113.76,0,767],[1,0,0,1,10,3,22,502,38042000.0,11692912.38,502,0],[1,0,1,1,11,3,23,831,62928000.0,19841065.36,0,831],[1,0,0,1,11,3,23,646,49004000.0,15724089.45,646,0],[1,1,1,1,11,3,23,160,12128000.0,2566883.73,0,160],[1,1,0,1,11,3,23,212,16048000.0,3060813.53,212,0],[0,0,0,1,11,3,23,501,37517200.0,12075450.28,501,0],[0,1,1,1,11,3,23,186,14297200.0,3415075.69,0,186],[0,1,0,1,11,3,23,129,9605300.0,2103167.16,129,0],[0,0,1,1,11,3,23,542,40766400.0,12848620.66,0,542],[1,2,1,1,11,3,23,82,6164000.0,1308197.26,0,82],[1,2,0,1,11,3,23,64,4790000.0,942093.61,64,0],[1,0,1,1,0,0,12,728,55120000.0,17336336.72,0,728],[1,0,0,1,0,0,12,601,45578000.0,14913088.03,601,0],[1,1,1,1,0,0,12,171,12930000.0,2929503.5,0,171],[1,1,0,1,0,0,12,197,14908000.0,3022219.42,197,0],[0,2,1,1,0,0,12,63,4489100.0,934874.49,0,63],[0,2,0,1,0,0,12,50,3535000.0,699455.57,50,0],[0,1,0,1,1,0,13,190,14126000.0,2847290.24,190,0],[0,1,1,1,1,0,13,188,14505100.0,3327006.61,0,188],[0,1,0,1,2,0,14,158,11702600.0,2421645.58,158,0],[0,1,1,1,2,0,14,175,13548000.0,3151376.05,0,175],[1,2,1,1,3,1,15,51,3840000.0,893236.45,0,51],[1,2,0,1,3,1,15,44,3292000.0,800598.35,44,0],[1,1,1,1,4,1,16,196,14816000.0,3416912.32,0,196],[1,1,0,1,4,1,16,191,14464000.0,3040055.84,191,0],[0,1,1,1,4,1,16,162,12439400.0,2692534.34,0,162],[0,1,0,1,4,1,16,152,11341900.0,2203930.61,152,0],[1,2,1,1,5,1,17,73,5492000.0,1341352.78,0,73],[1,2,0,1,5,1,17,49,3668000.0,836255.99,49,0],[0,1,1,1,6,2,18,233,17830600.0,4054768.23,0,233],[0,1,0,1,6,2,18,187,13905900.0,2809868.82,187,0],[1,2,1,1,6,2,18,88,6620000.0,1580617.68,0,88],[1,2,0,1,6,2,18,60,4494000.0,1020790.1,60,0],[0,1,1,1,7,2,19,135,10352000.0,2342626.03,0,135],[0,1,0,1,7,2,19,132,9931900.0,2019515.13,132,0],[1,2,1,1,7,2,19,74,5560000.0,1294946.83,0,74],[1,2,0,1,7,2,19,63,4716000.0,1021876.16,63,0],[1,0,1,1,8,2,20,839,63502000.0,19817017.44,0,839],[1,0,0,1,8,2,20,677,51322000.0,17002522.42,677,0],[1,1,1,1,8,2,20,126,9498000.0,2346762.71,0,126],[0,0,0,1,8,2,20,481,35745200.0,11208936.08,481,0],[1,2,1,1,8,2,20,50,3766000.0,898132.99,0,50],[1,2,0,1,8,2,20,35,2632000.0,614660.69,35,0],[1,0,1,1,9,3,21,722,54766000.0,16560292.26,0,722],[1,0,0,1,9,3,21,549,41646000.0,13236696.8,549,0],[1,1,1,1,9,3,21,174,13146000.0,2882407.42,0,174],[1,1,0,1,9,3,21,170,12862000.0,2578141.4,170,0],[1,2,1,1,9,3,21,46,3470000.0,717560.39,0,46],[1,2,0,1,9,3,21,43,3206000.0,631520.31,43,0],[1,1,1,1,10,3,22,171,12966000.0,2535395.65,0,171],[1,1,0,1,10,3,22,206,15592000.0,2690358.15,206,0],[1,2,1,1,10,3,22,72,5406000.0,1146464.32,0,72],[1,2,1,1,0,0,12,39,2952000.0,633789.82,0,39],[1,2,0,1,0,0,12,37,2768000.0,546646.97,37,0],[1,2,1,1,1,0,13,61,4604000.0,953812.42,0,61],[1,2,0,1,1,0,13,59,4402000.0,868354.82,59,0],[1,2,1,1,2,0,14,59,4456000.0,946433.28,0,59],[1,2,0,1,2,0,14,55,4112000.0,813774.35,55,0],[1,1,0,1,8,2,20,126,9528000.0,2166401.83,126,0],[0,2,1,1,8,2,20,63,4544100.0,1110829.74,0,63],[0,2,0,1,8,2,20,61,4339700.0,997397.98,61,0],[0,2,1,1,9,3,21,56,4001200.0,856091.1,0,56],[0,2,0,1,9,3,21,44,3110800.0,617254.51,44,0],[0,2,1,1,11,3,23,23,1633100.0,330671.11,0,23],[0,2,0,1,11,3,23,35,2474500.0,486134.81,35,0],[0,2,0,1,4,1,16,28,2044100.0,593629.41,28,0],[0,2,1,1,4,1,16,31,2244700.0,546131.78,0,31]],"c":{}}},"meta":{"records":85592,"price":6441067500.0,"gp":1878359596.16,"rows":288}};</script>
+<script>const AVATAR='data:image/jpeg;base64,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';</script>
+<script>
+const D = DATA;
+const CFG = {
+  brand: { name: 'Tesla Sales Analysis', logo: 'TS', tag: 'Sales & margin', owner: 'Mohamed Mahmoud',
+    role: 'Analytics portfolio', link: 'https://www.linkedin.com/in/mohamed-mahmoud-a2a1973b4', avatar: AVATAR },
+  defaultCube: 'car',
+  scope: 'All 85,592 vehicles in the extract',
+  note: '85,592-vehicle sales extract \u00b7 2016-2017 \u00b7 representative sample, not an official Tesla report',
+  filters: [
+    { k: 'ctry', l: 'Country', icon: 'globe', opts: D.dims.ctry.map((v, i) => ({ v: i, l: v })) },
+    { k: 'model', l: 'Model', icon: 'tag', opts: D.dims.model.map((v, i) => ({ v: i, l: v })) },
+    { k: 'pay', l: 'Purchase type', icon: 'cash', opts: D.dims.pay.map((v, i) => ({ v: i, l: v })) },
+    { k: 'yr', l: 'Year', icon: 'clock', opts: D.dims.yr.map((v, i) => ({ v: i, l: v })) },
+  ].map((x) => ({ ...x, opts: [{ v: -1, l: 'All ' + x.l.toLowerCase() + (x.k === 'yr' ? 's' : '') }].concat(x.opts) })),
+  pages: null,
+};
+
+const N = (v) => Math.round(v).toLocaleString('en-US');
+const AV = (a, m) => (a.sum('cars') ? a.sum(m) / a.sum('cars') : 0);
+const NOTE = 'Figures describe the 85,592-vehicle sales extract kept in this project, covering 2016 and 2017 across the United States, Germany and Australia. The extract is a representative sample used for this analysis, values are in US dollars as recorded, and the project is not affiliated with or endorsed by Tesla, Inc.';
+const FIX = 'The source sheet carries one row per vehicle: model, period as YYYYMM, country, purchase type, price and gross profit. All 85,592 rows were read with no blanks in any of those six fields. The workbook pivot reports gross profit of $1,878,359,595.93; summing the same rows here gives $1,878,359,596.16, a difference of 23 cents from floating-point addition order, so every page shows $1.878B.';
+
+const PAGES = [
+  { name: 'Home', icon: 'home', eyebrow: 'TESLA SALES ANALYSIS', title: 'Eighty-five thousand vehicles, two years', sub: 'Volume, price and gross profit across two models, three markets and two payment types', filters: ['ctry', 'model'], rows: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'car', w: 1, items: [
+      { l: 'Vehicles', m: 'cars', f: 'int', icon: 'users', note: 'Records in the extract' },
+      { l: 'Gross profit', m: 'gp', f: 'usd', icon: 'cash', note: 'Sum across records in view' },
+      { l: 'Total price', m: 'price', f: 'usd', icon: 'tag', note: 'Sum of recorded prices' },
+      { l: 'Gross profit per vehicle', v: (a) => AV(a, 'gp'), f: 'usd0', icon: 'up', note: 'Average across records in view' },
+      { l: 'Markets', v: () => 3, f: 'int', icon: 'globe', note: 'United States, Germany, Australia' },
+    ] }] },
+    { h: 159, cells: [{ t: 'nav', w: 1, items: [
+      { page: 1, icon: 'bars', title: 'Sales & profit', desc: 'By model, country and payment type', v: (a) => N(a.sum('cars')) + ' vehicles' },
+      { page: 2, icon: 'trend', title: 'Trend', desc: 'Monthly, quarterly and yearly movement', v: (a) => N(a.sum('gp') / 1e9) + ' billion gross profit' },
+      { page: 3, icon: 'layers', title: 'Model & market mix', desc: 'Where the volume and the margin sit', v: (a) => (a.ratio('gp', 'price') * 100).toFixed(1) + '% gross margin' },
+    ] }] },
+    { h: 159, cells: [{ t: 'nav', w: 1, items: [
+      { page: 4, icon: 'rows', title: 'Data notes', desc: 'What the extract holds and how it was read', v: () => '85,592 rows, 6 fields' },
+    ] }] },
+    { h: 338, cells: [{ t: 'notes', w: 1, title: 'How to read this report', lines: [
+      '<b>The question.</b> 85,592 vehicles were sold across 2016 and 2017 in three markets. The pages show how volume, recorded price and gross profit move between the two models, the three countries and the two payment types, and how they develop month by month.',
+      '<b>Three measures, kept apart.</b> Vehicles is a count, total price is the sum of the recorded price of each vehicle, and gross profit is the sum of the gross profit column. Gross profit per vehicle is gross profit \u00f7 vehicles in view, so a filtered figure describes that segment alone.',
+      '<b>Margin is derived.</b> Gross margin on the mix page is gross profit \u00f7 total price for the records in view. It is calculated here from the same two columns the workbook holds, not from a separate figure.',
+      '<b>Data note.</b> ' + NOTE,
+    ] }] },
+  ] },
+  { name: 'Sales & profit', icon: 'bars', title: 'Sales and profit', sub: 'How do the two models, three markets and two payment types compare?', filters: ['ctry', 'model', 'pay', 'yr'], rows: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'car', w: 1, items: [
+      { l: 'Vehicles', m: 'cars', f: 'int', icon: 'users', note: 'Records in view' },
+      { l: 'Gross profit', m: 'gp', f: 'usd', icon: 'cash', note: 'Sum in view' },
+      { l: 'Gross profit per vehicle', v: (a) => AV(a, 'gp'), f: 'usd0', icon: 'up', note: 'Average in view' },
+      { l: 'Gross margin', v: (a) => a.ratio('gp', 'price'), f: 'pct', icon: 'pct', note: 'Gross profit \u00f7 total price' },
+      { l: 'Average price', v: (a) => AV(a, 'price'), f: 'usd0', icon: 'tag', note: 'Recorded price per vehicle' },
+    ] }] },
+    { h: 208, cells: [
+      { t: 'chart', kind: 'col', cube: 'car', dim: 'model', m: 'cars', sort: 'dim', w: 1, title: 'Vehicles by model', icon: 'tag', sub: 'records in view', fmt: 'int' },
+      { t: 'chart', kind: 'bar', cube: 'car', dim: 'ctry', m: 'cars', top: 3, w: 1, title: 'Vehicles by country', icon: 'globe', sub: 'records in view', fmt: 'int', lw: 150 },
+    ] },
+    { h: 208, cells: [
+      { t: 'chart', kind: 'donut', cube: 'car', dim: 'pay', m: 'cars', top: 2, w: 1, title: 'Payment type', icon: 'cash', sub: 'records in view', fmt: 'int', centerSub: 'vehicles' },
+      { t: 'chart', kind: 'col', cube: 'car', dim: 'yr', m: 'gp', sort: 'dim', w: 1, title: 'Gross profit by year', icon: 'trend', sub: 'USD in view', fmt: 'usd' },
+    ] },
+    { h: 222, cells: [{ t: 'chart', kind: 'table', cube: 'car', dim: 'ctry', m: 'cars', sort: 'dim', top: 3, w: 1, title: 'Country detail', icon: 'rows', sub: 'vehicles, price, gross profit and the margin each produces', dimLabel: 'Country',
+      cols: [{ l: 'Vehicles', m: 'cars', f: 'int' },
+        { l: 'Total price', m: 'price', f: 'usd' },
+        { l: 'Gross profit', m: 'gp', f: 'usd' },
+        { l: 'Profit per vehicle', fn: (a, k) => { const n = (a.group('ctry', 'cars', { only: k })[0] || { v: 0 }).v; const g = (a.group('ctry', 'gp', { only: k })[0] || { v: 0 }).v; return n ? '$' + N(g / n) : '\u2013'; } },
+        { l: 'Margin', fn: (a, k) => { const p = (a.group('ctry', 'price', { only: k })[0] || { v: 0 }).v; const g = (a.group('ctry', 'gp', { only: k })[0] || { v: 0 }).v; return p ? (g / p * 100).toFixed(1) + '%' : '\u2013'; } }] }] },
+  ] },
+  { name: 'Trend', icon: 'trend', title: 'Trend', sub: 'How does the business move across months, quarters and the two years?', filters: ['yr', 'ctry', 'model'], rows: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'car', w: 1, items: [
+      { l: 'Vehicles in view', m: 'cars', f: 'int', icon: 'users', note: 'Records in view' },
+      { l: 'Gross profit', m: 'gp', f: 'usd', icon: 'cash', note: 'Sum in view' },
+      { l: 'Best month', v: (a) => { const g = a.group('mo', 'cars', { sort: 'desc' }); return g.length ? g[0].v : 0; }, f: 'int', icon: 'up', note: 'Vehicles in the busiest month' },
+      { l: 'Quietest month', v: (a) => { const g = a.group('mo', 'cars', { sort: 'desc' }); return g.length ? g[g.length - 1].v : 0; }, f: 'int', icon: 'down', note: 'Vehicles in the slowest month' },
+      { l: 'Gross profit per vehicle', v: (a) => AV(a, 'gp'), f: 'usd', icon: 'tag', note: 'Average in view' },
+    ] }] },
+    { h: 218, cells: [{ t: 'chart', kind: 'line', cube: 'car', dim: 'mo', m: 'cars', w: 1, title: 'Vehicles by month', icon: 'trend', sub: 'both years combined in the monthly view', fmt: 'int' }] },
+    { h: 208, cells: [
+      { t: 'chart', kind: 'col', cube: 'car', dim: 'q', m: 'cars', sort: 'dim', w: 1, title: 'Vehicles by quarter', icon: 'clock', sub: 'records in view', fmt: 'int' },
+      { t: 'chart', kind: 'col', cube: 'car', dim: 'yr', m: 'cars', sort: 'dim', w: 1, title: 'Vehicles by year', icon: 'up', sub: 'records in view', fmt: 'int' },
+    ] },
+    { h: 222, cells: [{ t: 'chart', kind: 'table', cube: 'car', dim: 'q', m: 'cars', sort: 'dim', top: 4, w: 1, title: 'Quarter detail', icon: 'rows', sub: 'vehicles, price, gross profit and profit per vehicle', dimLabel: 'Quarter',
+      cols: [{ l: 'Vehicles', m: 'cars', f: 'int' },
+        { l: 'Total price', m: 'price', f: 'usd' },
+        { l: 'Gross profit', m: 'gp', f: 'usd' },
+        { l: 'Profit per vehicle', fn: (a, k) => { const n = (a.group('q', 'cars', { only: k })[0] || { v: 0 }).v; const g = (a.group('q', 'gp', { only: k })[0] || { v: 0 }).v; return n ? '$' + N(g / n) : '\u2013'; } }] }] },
+  ] },
+  { name: 'Model & market mix', icon: 'layers', title: 'Model and market mix', sub: 'Where the volume sits against where the margin sits', filters: ['ctry', 'model', 'pay', 'yr'], rows: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'car', w: 1, items: [
+      { l: 'Model S vehicles', m: 'cars', v: (a) => (a.group('model', 'cars', { only: 0 })[0] || { v: 0 }).v, f: 'int', icon: 'tag', note: 'Records in view' },
+      { l: 'Model X vehicles', m: 'cars', v: (a) => (a.group('model', 'cars', { only: 1 })[0] || { v: 0 }).v, f: 'int', icon: 'tag', note: 'Records in view' },
+      { l: 'Cash purchases', v: (a) => { const t = a.sum('cars'); const c = a.sum('cash'); return t ? c / t : 0; }, f: 'pct', icon: 'cash', note: 'Share of vehicles in view' },
+      { l: 'Gross profit per vehicle', v: (a) => AV(a, 'gp'), f: 'usd0', icon: 'up', note: 'Average in view' },
+      { l: 'Gross margin', v: (a) => a.ratio('gp', 'price'), f: 'pct', icon: 'pct', note: 'Gross profit \u00f7 total price' },
+    ] }] },
+    { h: 208, cells: [
+      { t: 'chart', kind: 'stack', cube: 'car', dim: 'model', m: 'cars', w: 1, title: 'Payment type per model', icon: 'cash', sub: 'vehicles in view', fmt: 'int',
+        parts: [{ m: 'cash', label: 'Cash purchase', color: '#E82127' }, { m: 'dep', label: 'Deposit', color: '#38BDF8' }] },
+      { t: 'chart', kind: 'bar', cube: 'car', dim: 'ctry', m: 'gp', top: 3, w: 1, title: 'Gross profit by country', icon: 'globe', sub: 'USD in view', fmt: 'usd', lw: 150 },
+    ] },
+    { h: 208, cells: [
+      { t: 'chart', kind: 'bar', cube: 'car', dim: 'ctry', m: 'price', top: 3, w: 1, title: 'Total price by country', icon: 'tag', sub: 'USD in view', fmt: 'usd', lw: 150 },
+      { t: 'chart', kind: 'col', cube: 'car', dim: 'pay', m: 'gp', top: 2, w: 1, title: 'Gross profit by payment type', icon: 'cash', sub: 'USD in view', fmt: 'usd' },
+    ] },
+    { h: 222, cells: [{ t: 'chart', kind: 'table', cube: 'car', dim: 'model', m: 'cars', sort: 'dim', top: 2, w: 1, title: 'Model detail', icon: 'rows', sub: 'vehicles, price, gross profit, profit per vehicle and margin', dimLabel: 'Model',
+      cols: [{ l: 'Vehicles', m: 'cars', f: 'int' },
+        { l: 'Total price', m: 'price', f: 'usd' },
+        { l: 'Gross profit', m: 'gp', f: 'usd' },
+        { l: 'Profit per vehicle', fn: (a, k) => { const n = (a.group('model', 'cars', { only: k })[0] || { v: 0 }).v; const g = (a.group('model', 'gp', { only: k })[0] || { v: 0 }).v; return n ? '$' + N(g / n) : '\u2013'; } },
+        { l: 'Margin', fn: (a, k) => { const p = (a.group('model', 'price', { only: k })[0] || { v: 0 }).v; const g = (a.group('model', 'gp', { only: k })[0] || { v: 0 }).v; return p ? (g / p * 100).toFixed(1) + '%' : '\u2013'; } }] }] },
+  ] },
+  { name: 'Data notes', icon: 'rows', title: 'Data notes', sub: 'What the extract holds, how it was read, and what it cannot answer', filters: ['ctry'], rows: [
+    { h: 386, cells: [{ t: 'notes', w: 1, title: 'The dataset behind these pages', lines: [
+      '<b>Records.</b> 85,592 vehicles over 24 months: model, period, country, purchase type, recorded price and gross profit. There is no customer, order number, dealer or option list in the file.',
+      '<b>Shape.</b> The raw sheet is one row per vehicle, so every figure on these pages is a sum or a count of rows. The cube behind the dashboard groups those rows into 288 model-country-payment-month cells, and every page aggregates from that cube, which is why the totals match the workbook pivot.',
+      '<b>Cleaning.</b> ' + FIX,
+      '<b>Data note.</b> ' + NOTE,
+    ] }] },
+    { h: 386, cells: [{ t: 'notes', w: 1, title: 'Definitions used on every page', lines: [
+      '<b>Vehicles</b> = rows in view. <b>Total price</b> = sum of the recorded price column. <b>Gross profit</b> = sum of the gross profit column.',
+      '<b>Gross profit per vehicle</b> = gross profit \u00f7 vehicles in view. <b>Gross margin</b> = gross profit \u00f7 total price in view. Both are derived here from the same two columns the workbook holds.',
+      '<b>Monthly view.</b> The trend page plots both years together by calendar month, so the year filter narrows it to one year. Quarter figures follow the calendar quarter of the recorded period.',
+      '<b>What it cannot answer.</b> There is no cost breakdown, no discount field and no customer, so nothing here explains why a margin differs, and no figure is a forecast.',
+    ] }] },
+  ] },
+];
+CFG.pages = PAGES;
+</script>
+<script>/* Dash engine — data-driven interactive dashboard runtime.
+   Expects globals: DATA (dims/cubes/tables/attr) and CFG (brand/filters/pages). */
+(function () {
+  const D = DATA, F = CFG;
+  const B = F.brand;
+  const _cs = getComputedStyle(document.getElementById('root'));
+  const ACC1 = (_cs.getPropertyValue('--a') || '').trim() || '#2DD4BF';
+  const ACC2 = (_cs.getPropertyValue('--b') || '').trim() || '#38BDF8';
+  const C = { ink: '#EAF0FF', mut: '#93A4C8', line: 'rgba(255,255,255,.10)', a: B.a || ACC1, b: B.b || ACC2 };
+  const PAL = [C.a, C.b, '#A3E635', '#FBBF24', '#FB7185', '#A78BFA', '#38BDF8', '#F472B6'];
+  const IC = window.IC || {};
+  const svgi = (n, sz) => '<svg viewBox="0 0 24 24" width="' + (sz || 18) + '" height="' + (sz || 18) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (IC[n] || IC.up || '') + '</svg>';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  const FMT = {
+    money: (v) => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : Math.abs(v) >= 1e4 ? (v / 1e3).toFixed(0) + 'K' : Math.round(v).toLocaleString('en-US'),
+    money2: (v) => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : Math.round(v).toLocaleString('en-US'),
+    int: (v) => v == null || !isFinite(v) ? '–' : Math.round(v).toLocaleString('en-US'),
+    pct: (v) => v == null || !isFinite(v) ? '–' : (v * 100).toFixed(1) + '%',
+    pct0: (v) => v == null || !isFinite(v) ? '–' : (v * 100).toFixed(0) + '%',
+    usd: (v) => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : Math.abs(v) >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : Math.abs(v) >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : Math.abs(v) >= 1e3 ? '$' + (v / 1e3).toFixed(0) + 'K' : '$' + Math.round(v).toLocaleString('en-US'),
+    usd2: (v) => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : Math.abs(v) >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : Math.abs(v) >= 1e6 ? '$' + (v / 1e6).toFixed(0) + 'M' : '$' + Math.round(v).toLocaleString('en-US'),
+    inr: (v) => v == null || !isFinite(v) ? '\u2013' : Math.abs(v) >= 1e7 ? '\u20b9' + (v / 1e7).toFixed(2) + 'Cr' : Math.abs(v) >= 1e5 ? '\u20b9' + (v / 1e5).toFixed(1) + 'L' : Math.abs(v) >= 1e3 ? '\u20b9' + (v / 1e3).toFixed(0) + 'K' : '\u20b9' + Math.round(v).toLocaleString('en-IN'),
+    inr0: (v) => v == null || !isFinite(v) ? '\u2013' : '\u20b9' + Math.round(v).toLocaleString('en-IN'),
+    usd0: (v) => v == null || !isFinite(v) ? '\u2013' : '$' + Math.round(v).toLocaleString('en-US'),
+    x: (v) => v == null || !isFinite(v) ? '–' : v.toFixed(2) + 'x',
+    dec1: (v) => v == null || !isFinite(v) ? '–' : v.toFixed(1),
+    dec2: (v) => v == null || !isFinite(v) ? '–' : v.toFixed(2),
+    raw: (v) => v == null ? '–' : typeof v === 'number' ? (isFinite(v) ? String(v) : '–') : String(v),
+  };
+  const f = (k) => FMT[k] || FMT.money;
+
+  function niceMax(v) {
+    if (!isFinite(v) || v <= 0) return 1;
+    const raw = v * 1.08;
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    for (let i = 0; i < steps.length; i++) {
+      const cand = steps[i] * mag;
+      if (cand >= raw && Math.abs(cand / 4 - Math.round(cand / 4)) < 1e-9) return cand;
+    }
+    return Math.ceil(raw / 4) * 4;
+  }
+
+  function dimLabel(dim, v) {
+    if (dim === 'ym' && /^\d{4}-\d{2}$/.test(v)) return MN[+v.slice(5, 7) - 1] + " '" + v.slice(2, 4);
+    if (dim === 'year') return String(v);
+    if (dim === 'fiscal') return 'FY' + (D.dims.fiscal[v] != null ? D.dims.fiscal[v] : v);
+    return String(v);
+  }
+
+  /* ---------- state ---------- */
+  const STATIC = /[?&]static=1/.test(location.search);
+  const st = { page: 0, f: {} };
+  window.__f = FMT;
+  try { const qp = new URLSearchParams(location.search); if (qp.get('p')) st.page = +qp.get('p'); } catch (e) {}
+  F.filters.forEach((x) => { st.f[x.k] = -1; });
+  const activeFilters = () => F.filters.filter((x) => st.f[x.k] !== -1);
+  const pageFilters = () => { const p = F.pages[st.page]; return p.filters ? F.filters.filter((x) => p.filters.indexOf(x.k) >= 0) : F.filters; };
+
+  /* ---------- aggregation ---------- */
+  let cache = {};
+  function agg(name, skip) {
+    const ck = name + '|' + (skip ? skip.join(',') : '');
+    if (cache[ck]) return cache[ck];
+    const c = D.cubes[name];
+    if (!c) return { cube: { d: [], m: [], r: [] }, rows: [], n: 0, tot: {}, sum: () => 0, ratio: () => 0, group: () => [], distinct: () => 0, setOf: () => new Set(), mi: {} };
+    const posOf = {};
+    c.d.forEach((d, i) => { posOf[d] = i; });
+    // a filter this cube cannot answer (no dimension, no derived code) is not applied rather than excluding every row
+    const act = activeFilters().filter((x) => !skip || skip.indexOf(x.k) < 0)
+      .filter((x) => (c.c && c.c[x.k]) || posOf[x.k] != null);
+    const code = {};
+    act.forEach((x) => { code[x.k] = c.c && c.c[x.k] ? c.c[x.k] : null; });
+    const mi = {}; c.m.forEach((m, i) => { mi[m] = c.d.length + i; });
+    const rows = [];
+    for (let i = 0; i < c.r.length; i++) {
+      const r = c.r[i];
+      let ok = true;
+      for (let j = 0; j < act.length; j++) {
+        const k = act[j].k, v = st.f[k];
+        const cv = code[k] ? code[k][i] : (posOf[k] != null ? r[posOf[k]] : 0);
+        if (cv !== v) { ok = false; break; }
+      }
+      if (ok) rows.push(r);
+    }
+    const tot = {}; c.m.forEach((m) => { tot[m] = 0; });
+    for (let i = 0; i < rows.length; i++) { const r = rows[i]; for (let j = 0; j < c.m.length; j++) tot[c.m[j]] += r[c.d.length + j]; }
+    const api = {
+      cube: c, rows, n: rows.length, tot, mi,
+      sum: (m) => tot[m] || 0,
+      ratio: (a, b) => (tot[b] ? tot[a] / tot[b] : 0),
+      group: (dim, m, o) => {
+        o = o || {};
+        const p = posOf[dim], mp = mi[m], map = new Map();
+        for (const r of rows) {
+          const k = r[p];
+          if (o.only != null && k !== o.only) continue;
+          map.set(k, (map.get(k) || 0) + r[mp]);
+        }
+        let out = [...map.entries()].map(([k, v]) => ({ k, key: D.dims[dim][k], v }));
+        out = o.sort === 'asc' ? out.sort((x, y) => x.v - y.v) : o.sort === 'dim' ? out.sort((x, y) => x.k - y.k) : out.sort((x, y) => y.v - x.v);
+        return o.top ? out.slice(0, o.top) : out;
+      },
+      distinct: (dim) => { const p = posOf[dim], s = new Set(); for (const r of rows) s.add(r[p]); return s.size; },
+      setOf: (dim) => { const p = posOf[dim], s = new Set(); for (const r of rows) s.add(r[p]); return s; },
+    };
+    cache[ck] = api;
+    return api;
+  }
+  const A = (name, skip) => agg(name, skip);
+  window.A = A;
+
+  /* ---------- chart primitives ---------- */
+  function lineChart(el, o) {
+    const w = el.clientWidth, h = el.clientHeight, pl = o.pl || 46, pr = 26, pt = 10, pb = 22;
+    const W = w - pl - pr, H = h - pt - pb;
+    let max = 0, min = 0;
+    o.series.forEach((s) => s.vals.forEach((v) => { if (v > max) max = v; if (v < min) min = v; }));
+    if (o.yMax) max = o.yMax;
+    max = max > 0 ? niceMax(max) : 1;
+    const Y = (v) => pt + H - ((v - min) / (max - min)) * H;
+    const n = o.labels.length;
+    const X = (i) => pl + (n === 1 ? W / 2 : (i / (n - 1)) * W);
+    let s = '';
+    for (let t = 0; t <= 4; t++) {
+      const v = min + ((max - min) * t) / 4, y = Y(v);
+      s += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,.07)"/>';
+      s += '<text x="' + (pl - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="' + C.mut + '">' + f(o.fmt)(v) + '</text>';
+    }
+    const every = o.xEvery || Math.ceil(n / 12);
+    o.labels.forEach((l, i) => { if (i % every === 0 || i === n - 1) s += '<text x="' + X(i).toFixed(1) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="10" fill="' + C.mut + '">' + esc(l) + '</text>'; });
+    o.series.forEach((se, k) => {
+      const st0 = se.start || 0;
+      const pts = se.vals.slice(st0).map((v, j) => X(j + st0).toFixed(1) + ',' + Y(v).toFixed(1));
+      if (se.fill && k === 0) s += '<polygon points="' + pl + ',' + (pt + H) + ' ' + pts.join(' ') + ' ' + (w - pr) + ',' + (pt + H) + '" fill="url(#g' + o.uid + k + ')" opacity=".9"/>';
+      s += '<polyline class="dr" pathLength="1" points="' + pts.join(' ') + '" fill="none" stroke="' + (se.color || PAL[k]) + '" stroke-width="' + (se.dash ? 2 : 2.6) + '"' + (se.dash ? ' stroke-dasharray="5 4"' : '') + ' stroke-linejoin="round" stroke-linecap="round" style="animation-delay:' + (k * 0.12) + 's"/>';
+      if (n <= 16) se.vals.slice(st0).forEach((v, j) => { const i = j + st0; s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="2.6" fill="#0B1226" stroke="' + (se.color || PAL[k]) + '" stroke-width="1.8" class="fd" style="animation-delay:.45s"/>'; });
+    });
+    el.innerHTML = '<svg width="100%" height="100%" viewBox="0 0 ' + w + ' ' + h + '"><defs>' + o.series.map((se, k) => '<linearGradient id="g' + o.uid + k + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + (se.color || PAL[k]) + '" stop-opacity=".35"/><stop offset="1" stop-color="' + (se.color || PAL[k]) + '" stop-opacity="0"/></linearGradient>').join('') + '</defs>' + s + '</svg>';
+  }
+
+  function colChart(el, o) {
+    const w = el.clientWidth, h = el.clientHeight, pl = 46, pr = 10, pt = 10, pb = 26;
+    const W = w - pl - pr, H = h - pt - pb;
+    const n = o.labels.length;
+    let max = niceMax(Math.max.apply(null, o.vals.concat(o.vals2 || [0])) || 1);
+    const Y = (v) => pt + H - (v / max) * H;
+    const slot = W / Math.max(1, n), bw = Math.max(3, Math.min(34, slot * (o.vals2 ? 0.34 : 0.6)));
+    let s = '';
+    for (let t = 0; t <= 4; t++) { const v = (max * t) / 4, y = Y(v); s += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,.07)"/><text x="' + (pl - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="' + C.mut + '">' + f(o.fmt)(v) + '</text>'; }
+    o.labels.forEach((l, i) => {
+      const cx = pl + slot * i + slot / 2;
+      const x1 = o.vals2 ? cx - bw - 1 : cx - bw / 2;
+      s += '<rect class="bar" x="' + x1.toFixed(1) + '" y="' + Y(o.vals[i]).toFixed(1) + '" width="' + bw + '" height="' + Math.max(0, pt + H - Y(o.vals[i])).toFixed(1) + '" rx="3" fill="' + (o.colors ? o.colors[i % o.colors.length] : C.a) + '" style="animation-delay:' + (i * 0.035).toFixed(2) + 's"/>';
+      if (o.vals2) s += '<rect class="bar" x="' + (cx + 1).toFixed(1) + '" y="' + Y(o.vals2[i]).toFixed(1) + '" width="' + bw + '" height="' + Math.max(0, pt + H - Y(o.vals2[i])).toFixed(1) + '" rx="3" fill="rgba(255,255,255,.30)" style="animation-delay:' + (i * 0.035 + 0.06).toFixed(2) + 's"/>';
+      if (n <= 12) {
+        const neg = o.vals[i] < 0;
+        const vy = neg ? Math.min(h - 4, pt + H + 12) : Math.max(pt + 9, Y(o.vals[i]) - 5);
+        s += '<text x="' + (o.vals2 ? (cx - bw / 2) : cx).toFixed(1) + '" y="' + vy.toFixed(1) + '" text-anchor="middle" font-size="9.6" font-weight="700" fill="' + (neg ? C.mut : C.ink) + '">' + esc(f(o.fmt)(o.vals[i])) + '</text>';
+      }
+      if (n <= 18) {
+        s += '<text x="' + cx.toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="9.4" fill="' + C.mut + '">' + esc(String(l).length > 13 ? String(l).slice(0, 12) + '…' : l) + '</text>';
+      }
+    });
+    el.innerHTML = '<svg width="100%" height="100%" viewBox="0 0 ' + w + ' ' + h + '">' + s + '</svg>';
+  }
+
+  function barChart(el, o) {
+    const w = el.clientWidth, h = el.clientHeight;
+    const items = o.items, rowH = Math.min(34, (h - 4) / Math.max(1, items.length));
+    const lw = o.lw || Math.min(190, w * 0.42);
+    const max = Math.max.apply(null, items.map((x) => x.v)) || 1;
+    const bh = Math.min(16, rowH - 9);
+    let s = '';
+    items.forEach((it, i) => {
+      const y = i * rowH + 2, bwid = ((w - lw - 74) * it.v) / max;
+      s += '<g><text x="' + (lw - 8) + '" y="' + (y + rowH / 2 + 3) + '" text-anchor="end" font-size="11" fill="' + C.ink + '">' + esc(it.label) + '</text>' +
+        '<rect x="' + lw + '" y="' + (y + (rowH - bh) / 2).toFixed(1) + '" width="' + (w - lw - 74) + '" height="' + bh + '" rx="4" fill="rgba(255,255,255,.06)"/>' +
+        '<rect class="barx" x="' + lw + '" y="' + (y + (rowH - bh) / 2).toFixed(1) + '" width="' + bwid.toFixed(1) + '" height="' + bh + '" rx="4" fill="' + (it.color || PAL[i % PAL.length]) + '" style="animation-delay:' + (i * 0.045).toFixed(2) + 's"/>' +
+        '<text x="' + (w - 6) + '" y="' + (y + rowH / 2 + 3) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="' + C.ink + '">' + esc(it.val) + '</text></g>';
+    });
+    el.innerHTML = '<svg width="100%" height="100%" viewBox="0 0 ' + w + ' ' + h + '">' + s + '</svg>';
+  }
+
+  function donut(el, o) {
+    const w = el.clientWidth, h = el.clientHeight;
+    const items = o.items, tot = items.reduce((a, b) => a + b.v, 0) || 1;
+    const r = Math.min(w * 0.30, h * 0.38), cx = w * 0.30, cy = h / 2, sw = Math.max(12, r * 0.34), circ = 2 * Math.PI * r;
+    let off = 0, s = '';
+    items.forEach((it, i) => {
+      const len = (it.v / tot) * circ;
+      s += '<circle class="arc" cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + PAL[i % PAL.length] + '" stroke-width="' + sw + '" stroke-dasharray="' + Math.max(0, len - 2).toFixed(1) + ' ' + circ.toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')" style="--da:' + Math.max(0, len - 2).toFixed(1) + 'px;--ci:' + circ.toFixed(1) + 'px;animation-delay:' + (i * 0.05).toFixed(2) + 's"/>';
+      off += len;
+    });
+    s += '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-size="19" font-weight="800" fill="' + C.ink + '">' + esc(o.center || '') + '</text>';
+    s += '<text x="' + cx + '" y="' + (cy + 15) + '" text-anchor="middle" font-size="10" fill="' + C.mut + '">' + esc(o.centerSub || '') + '</text>';
+    let ly = h / 2 - items.length * 10 + 6;
+    items.forEach((it, i) => {
+      const pctv = (it.v / tot) * 100;
+      s += '<circle cx="' + (w * 0.60) + '" cy="' + (ly + i * 20 - 3) + '" r="4.5" fill="' + PAL[i % PAL.length] + '"/>';
+      s += '<text x="' + (w * 0.60 + 12) + '" y="' + (ly + i * 20) + '" font-size="11" fill="' + C.ink + '">' + esc(it.label) + '</text>';
+      s += '<text x="' + (w - 4) + '" y="' + (ly + i * 20) + '" text-anchor="end" font-size="11" font-weight="700" fill="' + C.mut + '">' + pctv.toFixed(0) + '%</text>';
+    });
+    el.innerHTML = '<svg width="100%" height="100%" viewBox="0 0 ' + w + ' ' + h + '">' + s + '</svg>';
+  }
+
+  function stackChart(el, o) { // stacked columns, o.items = [{label, parts:[{v,color}]}]
+    const w = el.clientWidth, h = el.clientHeight, pl = 46, pr = 10, pt = 10, pb = 24;
+    const W = w - pl - pr, H = h - pt - pb, n = o.items.length;
+    const tots = o.items.map((it) => it.parts.reduce((a, b) => a + b.v, 0));
+    const max = niceMax(Math.max.apply(null, tots) || 1);
+    const slot = W / Math.max(1, n), bw = Math.max(4, Math.min(38, slot * 0.6));
+    let s = '';
+    for (let t = 0; t <= 4; t++) { const v = (max * t) / 4, y = pt + H - (v / max) * H; s += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,.07)"/><text x="' + (pl - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="' + C.mut + '">' + f(o.fmt)(v) + '</text>'; }
+    o.items.forEach((it, i) => {
+      const cx = pl + slot * i + slot / 2;
+      let acc = 0;
+      it.parts.forEach((p, k) => {
+        const y0 = pt + H - ((acc + p.v) / max) * H, hh = (p.v / max) * H;
+        s += '<rect class="bar" x="' + (cx - bw / 2).toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + bw + '" height="' + Math.max(0, hh - 1).toFixed(1) + '" rx="2" fill="' + (p.color || PAL[k]) + '" style="animation-delay:' + (i * 0.04 + k * 0.02).toFixed(2) + 's"/>';
+        acc += p.v;
+      });
+      if (n <= 16) s += '<text x="' + cx.toFixed(1) + '" y="' + (h - 7) + '" text-anchor="middle" font-size="9.6" fill="' + C.mut + '">' + esc(it.label) + '</text>';
+    });
+    el.innerHTML = '<svg width="100%" height="100%" viewBox="0 0 ' + w + ' ' + h + '">' + s + '</svg>';
+  }
+
+  /* ---------- blocks ---------- */
+  let uid = 0;
+  function card(block, inner) {
+    return '<div class="vz"><div class="vzh"><b>' + (block.icon ? '<i class="bi">' + svgi(block.icon, 14) + '</i>' : '') + esc(block.title || '') + '</b>' + (block.sub ? '<em>' + esc(block.sub) + '</em>' : '') + '</div>' + inner + '</div>';
+  }
+
+  function timeDim(c) {
+    if (!c || !c.d) return null;
+    return c.d.indexOf('fiscal') >= 0 ? 'fiscal' : (c.d.indexOf('year') >= 0 ? 'year' : (c.d.indexOf('ym') >= 0 ? 'ym' : null));
+  }
+  function spanInfo(a, td) {
+    const ip = a.cube.d.indexOf(td), seen = [];
+    a.rows.forEach((r) => { const x = r[ip]; if (seen.indexOf(x) < 0) seen.push(x); });
+    if (!seen.length) return null;
+    seen.sort((x, y) => x - y);
+    const short = (v) => td === 'fiscal' ? 'FY' + String(D.dims.fiscal[v]).slice(2) : td === 'ym' ? dimLabel('ym', D.dims.ym[v]) : String(D.dims[td][v]);
+    const f1 = short(seen[0]), f2 = short(seen[seen.length - 1]);
+    return { n: seen.length, range: seen.length > 1 ? f1 + '–' + f2 : f2, last: f2 };
+  }
+
+  function kpiBlock(block) {
+    return '<div class="krow">' + block.items.map((it, i) => {
+      const a = it.cube ? A(it.cube) : A(block.cube || F.pages[st.page].cube);
+      const td = timeDim(a.cube);
+      const sp = it.m && td ? spanInfo(a, td) : null;
+      let v, lbl = it.l, note = it.note || '';
+      if (typeof it.v === 'function') {
+        v = it.v(a);
+        if (it.agg && sp && sp.n > 1) lbl = it.l + ' \u00b7 ' + sp.n + (td === 'ym' ? '-mo total' : '-yr total');
+      }
+      else if (it.lt && td) {
+        const g = a.group(td, it.m, { sort: 'dim' });
+        v = g.length ? g[g.length - 1].v : 0;
+        if (sp) { lbl = it.l + ' \u00b7 ' + sp.last; if (!/latest/i.test(note)) note = 'Latest year in view' + (note ? ' \u00b7 ' + note : ''); }
+      } else {
+        v = a.sum(it.m);
+        if (sp && it.win !== false && sp.n > 1) {
+          lbl = it.l + ' \u00b7 ' + sp.n + (td === 'ym' ? '-mo total' : '-yr total');
+          if (!/\b(19|20)\d{2}\b/.test(note)) note = sp.range + (note ? ' \u00b7 ' + note : '');
+        }
+      }
+      const txt = it.f === 'money' && Math.abs(v) >= 1e3 ? f(it.f)(v) : f(it.f || 'money')(v);
+      return '<div class="kpi" style="--c:' + (PAL[i % PAL.length]) + '"><i class="kic">' + svgi(it.icon || 'up', 18) + '</i><span class="kl">' + esc(lbl) + '</span><span class="kv"' + (isFinite(v) ? ' data-v="' + v + '" data-fmt="' + (it.f || 'money') + '"' : ' data-txt="1"') + '>' + txt + '</span><span class="ks">' + esc(note) + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function grouped(a, block, o) {
+    o = o || {};
+    let g;
+    if (block.ratio) {
+      const nn = a.group(block.dim, block.ratio[0], { sort: 'dim' }), dd = a.group(block.dim, block.ratio[1], { sort: 'dim' });
+      g = nn.map((x, i) => ({ k: x.k, key: x.key, v: dd[i] && dd[i].v ? x.v / dd[i].v : 0 }));
+    } else g = a.group(block.dim, block.m, { sort: 'dim' });
+    if (o.sort === 'desc') g = g.slice().sort((x, y) => y.v - x.v);
+    if (o.top) g = (o.sort === 'dim' ? g : g.slice().sort((x, y) => y.v - x.v)).slice(0, o.top);
+    return g;
+  }
+
+  function chartBlock(block) {
+    const a = A(block.cube || F.pages[st.page].cube);
+    const fmtK = block.fmt || 'money';
+    let inner = '';
+    if (block.kind === 'line') {
+      const g = grouped(a, block, { sort: 'dim' });
+      const labels = g.map((x) => dimLabel(block.dim, x.key));
+      const series = [{ vals: g.map((x) => x.v), color: C.a, fill: true }];
+      if (block.ly) {
+        const a2 = A(block.cube || F.pages[st.page].cube, ['year']);
+        const g2 = a2.group(block.dim, block.m, { sort: 'dim' });
+        const pos = {}; g2.forEach((x, i) => { pos[x.k] = i; });
+        const gk = g.map((x) => x.k);
+        const lyv = gk.map((k) => (pos[k] != null && pos[k] - 12 >= 0) ? g2[pos[k] - 12].v : 0);
+        let st0 = 0; while (st0 < lyv.length && !lyv[st0]) st0++;
+        series.push({ vals: lyv, start: st0, color: 'rgba(255,255,255,.42)', dash: true });
+      }
+      if (block.series2) {
+        const g2 = a.group(block.dim, block.series2.m, { sort: 'dim' });
+        series.push({ vals: g2.map((x) => x.v), color: 'rgba(255,255,255,.45)', dash: true });
+      }
+      inner = '<div class="cv" data-chart="line"></div>';
+      block._draw = (el) => lineChart(el, { uid: ++uid, labels, series, fmt: fmtK });
+      if (block.ly || block.series2) inner += '<div class="lg"><span><i style="background:' + C.a + '"></i>' + esc(block.legend || 'Current') + '</span><span><i style="background:rgba(255,255,255,.45)"></i>' + esc(block.series2 ? block.series2.label : (block.legend || 'Same period last year')) + '</span></div>';
+    } else if (block.kind === 'col') {
+      const g = grouped(a, block, { top: block.top || 12, sort: block.sort || (block.dim === 'ym' ? 'dim' : 'desc') });
+      const labels = g.map((x) => dimLabel(block.dim, x.key));
+      inner = '<div class="cv" data-chart="col"></div>';
+      block._draw = (el) => colChart(el, { labels, vals: g.map((x) => x.v), fmt: fmtK, colors: block.colors });
+    } else if (block.kind === 'bar') {
+      const g = grouped(a, block, { top: block.top || 8, sort: block.sort || 'desc' });
+      const items = g.map((x) => ({ label: dimLabel(block.dim, x.key), v: x.v, val: f(fmtK)(x.v) }));
+      inner = '<div class="cv" data-chart="bar"></div>';
+      block._draw = (el) => barChart(el, { items, lw: block.lw });
+    } else if (block.kind === 'donut') {
+      const g = grouped(a, block, { top: block.top || 6, sort: 'desc' });
+      const items = g.map((x) => ({ label: dimLabel(block.dim, x.key), v: x.v }));
+      inner = '<div class="cv" data-chart="donut"></div>';
+      const center = block.center ? (typeof block.center === 'function' ? block.center(a) : block.center) : f(fmtK)(a.sum(block.m));
+      block._draw = (el) => donut(el, { items, center, centerSub: block.centerSub || f(block.centerFmt || 'int')(a.sum(block.m)) });
+    } else if (block.kind === 'stack') {
+      const g = a.group(block.dim, block.m, { sort: 'dim', top: block.top || 12 });
+      const parts = block.parts;
+      const items = g.map((x) => ({ label: dimLabel(block.dim, x.key), parts: parts.map((p) => ({ v: a.group(block.dim, p.m, { only: x.k }).length ? a.group(block.dim, p.m, { only: x.k })[0].v : 0, color: p.color })) }));
+      inner = '<div class="cv" data-chart="stack"></div>';
+      block._draw = (el) => stackChart(el, { items, fmt: fmtK });
+      inner += '<div class="lg">' + parts.map((p) => '<span><i style="background:' + p.color + '"></i>' + esc(p.label) + '</span>').join('') + '</div>';
+    } else if (block.kind === 'table') {
+      const g = a.group(block.dim, block.sortBy || block.m, { top: block.top || 10, sort: block.sort || 'desc' });
+      const rows = g.map((x) => {
+        const cells = (block.cols || [{ m: block.m, f: fmtK }]).map((c) => c.fn ? c.fn(a, x.k) : f(c.f || fmtK)((a.group(block.dim, c.m || block.m, { only: x.k })[0] || {}).v || 0));
+        return '<tr><td>' + esc(dimLabel(block.dim, x.key)) + '</td>' + cells.map((c) => '<td>' + c + '</td>').join('') + '</tr>';
+      }).join('');
+      inner = '<div class="tbw"><table class="tb"><thead><tr><th>' + esc(block.dimLabel || block.dim) + '</th>' + (block.cols || [{ l: block.m }]).map((c) => '<th>' + esc(c.l) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    } else if (block.kind === 'custom') {
+      inner = '<div class="cv" data-chart="custom"></div>';
+      block._draw = (el) => { el.innerHTML = block.html ? block.html(a) : ''; };
+    }
+    return card(block, inner);
+  }
+
+  function navBlock(block) {
+    return '<div class="nrow">' + block.items.map((it, i) => {
+      const cn = it.cube || F.pages[st.page].cube || F.defaultCube;
+      const a = cn ? A(cn) : null;
+      const val = it.v && a ? it.v(a) : it.val || '';
+      return '<button class="nt" data-pg="' + it.page + '" style="--c:' + PAL[i % PAL.length] + '"><u>Open</u><i>' + svgi(it.icon || 'up', 17) + '</i><b>' + esc(it.title) + '</b><span>' + esc(it.desc) + '</span>' + (val ? '<strong>' + esc(val) + '</strong>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function notesBlock(block) {
+    return '<div class="nbox">' + (block.title ? '<h4>' + esc(block.title) + '</h4>' : '') + block.lines.map((l) => '<p>' + l + '</p>').join('') + '</div>';
+  }
+
+  /* ---------- shell ---------- */
+  const wrap = document.getElementById('root');
+  function rail() {
+    const pg = F.pages;
+    return '<aside class="rail"><div class="brand"><div class="logo">' + (B.logo || '') + '</div><div><b>' + esc(B.name) + '</b><span>' + esc(B.tag) + '</span></div></div>' +
+      '<nav class="nav">' + pg.map((p, i) => '<button data-pg="' + i + '" class="' + (i === st.page ? 'on' : '') + '"><i>' + svgi(p.icon || 'home', 15) + '</i>' + esc(p.name) + '</button>').join('') + '</nav>' +
+      '<div class="sl"><h5>Filters</h5>' + pageFilters().map((x) => '<label style="--c:' + (x.c || C.b) + '"><span class="fi">' + svgi(x.icon || 'tag', 15) + '</span><select data-f="' + x.k + '">' + x.opts.map((o, i) => '<option value="' + (i === 0 ? -1 : o.v) + '"' + (st.f[x.k] === (i === 0 ? -1 : o.v) ? ' selected' : '') + '>' + esc(o.l) + '</option>').join('') + '</select></label>').join('') +
+      '<button class="rst" data-reset="1">' + svgi('rst', 14) + 'Reset filters</button></div>' +
+      '<div class="me"><img src="' + (B.avatar || '') + '" alt=""><div><a href="' + (B.link || '#') + '" target="_blank" rel="noopener"><b>' + esc(B.owner) + '</b></a><span>' + esc(B.role) + '</span></div></div></aside>';
+  }
+
+  function head() {
+    const p = F.pages[st.page];
+    return '<div class="hd"><div>' + (p.eyebrow ? '<div class="eb">' + esc(p.eyebrow) + '</div>' : '') + '<h2>' + esc(p.title || p.name) + '</h2><p>' + esc(p.sub || '') + (p.sub ? ' · ' : '') + ctx() + '</p></div><span class="badge">' + esc(F.note) + '</span></div>';
+  }
+  function ctx() {
+    const a = activeFilters();
+    if (!a.length) return F.scope || 'All years and segments in the workbook';
+    return a.map((x) => { const o = x.opts.find((z) => z.v === st.f[x.k]); return esc(o ? o.l : ''); }).join(' · ');
+  }
+
+  function render() {
+    cache = {};
+    const p = F.pages[st.page];
+    let body = '';
+    p.rows.forEach((row) => {
+      body += '<div class="rw" style="height:' + row.h + 'px">' + row.cells.map((c) => {
+        const wgt = c.w || 1;
+        let inner;
+        if (c.t === 'kpi') inner = kpiBlock(c);
+        else if (c.t === 'chart') inner = chartBlock(c);
+        else if (c.t === 'nav') inner = navBlock(c);
+        else if (c.t === 'notes') inner = notesBlock(c);
+        else inner = '';
+        return '<div class="cl" style="flex:' + wgt + '">' + inner + '</div>';
+      }).join('') + '</div>';
+    });
+    wrap.className = STATIC ? 'noanim' : '';
+    wrap.innerHTML = rail() + '<main class="main">' + head() + '<div class="bd">' + body + '</div></main>';
+    // If the declared row heights plus the gaps run past the frame, scale them down together
+    // so the last card never hangs below the bottom edge. Charts are drawn after this, so
+    // every visual is laid out inside its final box.
+    const bdEl = wrap.querySelector('.bd'), rowEls = wrap.querySelectorAll('.rw');
+    if (bdEl && rowEls.length) {
+      const avail = bdEl.clientHeight - 12 * (rowEls.length - 1);
+      let sum = 0;
+      [].forEach.call(rowEls, (el) => { sum += parseFloat(el.style.height) || 0; });
+      if (sum > avail && sum > 0) {
+        const k = avail / sum;
+        [].forEach.call(rowEls, (el) => { el.style.height = (parseFloat(el.style.height) * k).toFixed(1) + 'px'; });
+      }
+    }
+    // draw charts after layout
+    const cells = wrap.querySelectorAll('.cl');
+    let ci = 0;
+    p.rows.forEach((row) => row.cells.forEach((c) => {
+      const el = cells[ci++];
+      if (c._draw) { const t = el.querySelector('.cv'); if (t) c._draw(t); c._draw = null; }
+    }));
+    countUp();
+    fit();
+    autofit();
+  }
+
+  function countUp() {
+    const els = [].slice.call(wrap.querySelectorAll('.kv')).filter((el) => !el.dataset.txt);
+    const exact = (el) => { el.textContent = f(el.dataset.fmt)(+el.dataset.v); };
+    // The exact figure is in the DOM first, so a stalled animation can never leave a partial number on screen.
+    els.forEach(exact);
+    if (STATIC) return;
+    if (document.visibilityState && document.visibilityState !== 'visible') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    els.forEach((el) => {
+      const end = +el.dataset.v;
+      if (!isFinite(end) || Math.abs(end) < 1000) return;
+      const fm = f(el.dataset.fmt), t0 = performance.now();
+      let done = false;
+      const finish = () => { if (done) return; done = true; exact(el); };
+      const step = (now) => {
+        if (done) return;
+        const u = Math.min(1, (now - t0) / 520);
+        if (u >= 1) { finish(); return; }
+        el.textContent = fm(end * (1 - Math.pow(1 - u, 3)));
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      setTimeout(finish, 700);
+    });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      [].slice.call(wrap.querySelectorAll('.kv')).forEach((el) => { el.textContent = f(el.dataset.fmt)(+el.dataset.v); });
+    }
+  });
+
+  // Shrinks table type/padding and KPI text a little when a card is too short for its content,
+  // so a long caption or a fourth table row is never silently cut off.
+  function autofit() {
+    [].slice.call(wrap.querySelectorAll('.tbw')).forEach((el) => {
+      const tb = el.querySelector('.tb');
+      if (!tb) return;
+      const card = el.closest('.vz');
+      const bad = () => (el.scrollHeight - el.clientHeight > 1) || (card && card.scrollHeight - card.clientHeight > 1);
+      let s = 1;
+      tb.style.fontSize = ''; tb.style.removeProperty('--ts');
+      while (s > 0.78 && bad()) {
+        s = Math.round((s - 0.06) * 100) / 100;
+        tb.style.fontSize = (11.5 * s).toFixed(1) + 'px';
+        tb.style.setProperty('--ts', s);
+      }
+    });
+    [].slice.call(wrap.querySelectorAll('.nbox')).forEach((el) => {
+      const ps = el.querySelectorAll('p'), h4 = el.querySelector('h4');
+      let s = 1;
+      [].forEach.call(ps, (x) => { x.style.fontSize = ''; });
+      if (h4) h4.style.fontSize = '';
+      while (s > 0.8 && el.scrollHeight - el.clientHeight > 1) {
+        s = Math.round((s - 0.04) * 100) / 100;
+        [].forEach.call(ps, (x) => { x.style.fontSize = (12 * s).toFixed(1) + 'px'; });
+        if (h4) h4.style.fontSize = (13 * s).toFixed(1) + 'px';
+      }
+    });
+    [].slice.call(wrap.querySelectorAll('.kpi')).forEach((el) => {
+      const kl = el.querySelector('.kl'), kv = el.querySelector('.kv'), ks = el.querySelector('.ks');
+      let s = 1;
+      [kl, kv, ks].forEach((e) => { if (e) e.style.fontSize = ''; });
+      while (s > 0.78 && el.scrollHeight - el.clientHeight > 1) {
+        s = Math.round((s - 0.05) * 100) / 100;
+        if (kl) kl.style.fontSize = (11.5 * s).toFixed(1) + 'px';
+        if (kv) kv.style.fontSize = (24 * s).toFixed(1) + 'px';
+        if (ks) ks.style.fontSize = (9.5 * s).toFixed(1) + 'px';
+      }
+    });
+  }
+
+  function fit() {
+    const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    wrap.style.transform = 'scale(' + s + ')';
+    wrap.style.left = Math.max(0, (window.innerWidth - 1600 * s) / 2) + 'px';
+    wrap.style.top = Math.max(0, (window.innerHeight - 900 * s) / 2) + 'px';
+  }
+
+  wrap.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-pg],[data-reset]');
+    if (!t) return;
+    if (t.dataset.reset) { F.filters.forEach((x) => { st.f[x.k] = -1; }); }
+    else if (t.dataset.pg !== undefined) { st.page = +t.dataset.pg; const pf = pageFilters(); F.filters.forEach((x) => { if (pf.indexOf(x) < 0) st.f[x.k] = -1; }); }
+    render();
+  });
+  wrap.addEventListener('change', (e) => {
+    const t = e.target.closest('[data-f]');
+    if (!t) return;
+    st.f[t.dataset.f] = +t.value;
+    render();
+  });
+  window.addEventListener('resize', () => fit());
+  window.__dash = { st, render, agg: A, D, F };
+  render();
+})();
+</script>
+</body></html>
