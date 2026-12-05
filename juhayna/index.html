@@ -55,14 +55,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070F;font-family:'I
 .lg{display:flex;gap:14px;font-size:10.5px;color:#8FA1C6;font-weight:600;flex:none;padding-top:4px}
 .lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
 .krow{display:flex;gap:12px;width:100%}
-.kpi{flex:1;min-width:0;position:relative;border-radius:16px;padding:12px 14px 11px 16px;overflow:hidden;color:#fff;
+.kpi{flex:1;min-width:0;position:relative;border-radius:16px;padding:9px 13px 8px 15px;overflow:hidden;color:#fff;
  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,rgba(18,26,48,.96)),rgba(10,16,32,.96));border:1px solid color-mix(in srgb,var(--c) 34%,rgba(255,255,255,.08));box-shadow:0 14px 30px rgba(0,0,0,.42);animation:in .3s ease-out both}
 .kpi:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 16px var(--c)}
 .kpi:after{content:'';position:absolute;right:-30px;top:-40px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 60%,transparent),transparent 70%);opacity:.35}
 .kic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;background:color-mix(in srgb,var(--c) 55%,rgba(255,255,255,.12));border:1px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--c) 40%,transparent);margin-bottom:6px;position:relative;z-index:1}
 .kpi .kl{font-size:11.5px;font-weight:700;color:#DCE6FA;display:block;position:relative;z-index:1}
-.kpi .kv{font-size:26px;white-space:nowrap;font-weight:800;display:block;letter-spacing:-.02em;margin-top:1px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
-.kpi .ks{font-size:10px;color:#8FA1C6;display:block;margin-top:1px;position:relative;z-index:1;line-height:1.25}
+.kpi .kv{font-size:24px;white-space:nowrap;font-weight:800;display:block;letter-spacing:-.02em;margin-top:1px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.kpi .kic{display:block;margin-bottom:1px}
+.kpi .kic svg{width:16px;height:16px}
+.kpi .ks{font-size:9.5px;color:#8FA1C6;display:block;margin-top:1px;position:relative;z-index:1;line-height:1.25}
 .nrow{display:flex;gap:12px;width:100%}
 .nt{all:unset;cursor:pointer;flex:1;min-width:0;position:relative;border-radius:16px;padding:14px;overflow:hidden;
  background:linear-gradient(170deg,rgba(24,34,62,.86),rgba(11,17,34,.90));border:1px solid rgba(255,255,255,.09);transition:transform .18s,box-shadow .18s,border-color .18s}
@@ -213,7 +215,7 @@ const NOTE = 'Hybrid sample workbook: 100,000 simulated transactions, 16 illustr
 
 const PAGES = [
   { name: 'Home', icon: 'home', eyebrow: 'JUHAYNA STUDIO', title: 'From shelf to strategy', sub: 'Nine pages connecting sales, products, markets, customers, margins and reported financial periods', rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
       { l: 'Net sales (EGP)', m: 'net', f: 'money', icon: 'cash', note: 'Jan 2023 – Sep 2026' },
       { l: 'Gross margin', v: (a) => a.ratio('gp', 'net'), f: 'pct', icon: 'pct', note: 'Gross profit ÷ net sales' },
       { l: 'Transactions', m: 'n', f: 'int', icon: 'rows', note: 'Simulated records in view' },
@@ -232,7 +234,7 @@ const PAGES = [
       { page: 7, icon: 'bank', title: 'Financials', desc: 'The workbook reported financial periods', v: () => '5 reported periods' },
       { page: 8, icon: 'brief', title: 'Data notes', desc: 'What is simulated, allocated or reported', v: () => 'Read before quoting' },
     ] }] },
-    { h: 330, cells: [{ t: 'notes', w: 1, title: 'How to read this report', lines: [
+    { h: 320, cells: [{ t: 'notes', w: 1, title: 'How to read this report', lines: [
       '<b>Analysis pages</b> respond to the five synchronized filters: year, quarter, category, market and channel. Every visual, card and table recomputes from the same filtered rows.',
       '<b>Financials</b> keeps its own period list so annual and interim periods are never added together. 9M2025 overlaps FY2025 in the source workbook and is preserved as reported, not reconciled.',
       '<b>Coverage</b> runs from January 2023 to September 2026. No Q4 2026 transactions were fabricated.',
@@ -240,7 +242,7 @@ const PAGES = [
     ] }] },
   ] },
   { name: 'Sales story', icon: 'trend', title: 'Sales story', sub: 'How are sales trending against the same period last year?', rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
       { l: 'Net sales (EGP)', m: 'net', f: 'money', icon: 'cash', note: 'In the current view' },
       { l: 'vs same period last year', v: (a) => yoyVsLy(a), f: 'pct', icon: 'up', note: 'Net sales against the same months a year earlier' },
       { l: 'Gross profit (EGP)', m: 'gp', f: 'money', icon: 'dollar', note: 'Analytical allocation' },
@@ -256,7 +258,7 @@ const PAGES = [
     ] },
   ] },
   { name: 'Products', icon: 'layers', title: 'Products', sub: 'Which categories and products shape the sales mix?', rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
       { l: 'Net sales (EGP)', m: 'net', f: 'money', icon: 'cash', note: 'In view' },
       { l: 'Gross profit (EGP)', m: 'gp', f: 'money', icon: 'dollar', note: 'Analytical allocation' },
       { l: 'Gross margin', v: (a) => a.ratio('gp', 'net'), f: 'pct', icon: 'pct', note: 'Weighted' },
@@ -271,7 +273,7 @@ const PAGES = [
       cols: [{ l: 'Category', fn: (a, k) => { const ip = a.cube.d.indexOf('prod'), isg = a.cube.d.indexOf('seg'); const r = a.rows.find((z) => z[ip] === k); return r ? D.dims.seg[r[isg]] : ''; } }, { l: 'Net sales', f: 'money' }, { l: 'Gross profit', m: 'gp', f: 'money' }, { l: 'Units', m: 'qty', f: 'int' }] }] },
   ] },
   { name: 'Markets', icon: 'pin', title: 'Markets', sub: 'Where does revenue come from, and how do regions compare?', rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
       { l: 'Net sales (EGP)', m: 'net', f: 'money', icon: 'cash', note: 'In view' },
       { l: 'Largest market', v: (a) => D.dims.region[a.group('region', 'net', { top: 1 })[0].k], f: 'raw', icon: 'pin', note: 'By net sales' },
       { l: 'Governorates covered', v: (a) => a.distinct('gov'), f: 'int', icon: 'globe', note: 'Of 26 governorates' },
@@ -287,7 +289,7 @@ const PAGES = [
         { l: 'Net sales', f: 'money' }, { l: 'Units', m: 'qty', f: 'int' }, { l: 'Margin', fn: (a, k) => { const g1 = a.group('gov', 'gp', { only: k })[0], g2 = a.group('gov', 'net', { only: k })[0]; return (g2 && g2.v ? (g1.v / g2.v * 100).toFixed(1) : '0.0') + '%'; } }] }] },
   ] },
   { name: 'Customers', icon: 'users', title: 'Customers', sub: 'Who drives demand, and how concentrated is the customer base?', rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'cust', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'cust', w: 1, items: [
       { l: 'Active customers', v: (a) => a.distinct('cust'), f: 'int', icon: 'users', note: 'Ordering in view' },
       { l: 'Net sales (EGP)', m: 'net', f: 'money', icon: 'cash', note: 'Customer-attributed' },
       { l: 'Top 10 share', v: (a) => topShare(a, 'cust', 10), f: 'pct', icon: 'pct', note: 'Concentration of the base' },
@@ -303,7 +305,7 @@ const PAGES = [
         { l: 'Net sales', f: 'money' }, { l: 'Orders', m: 'n', f: 'int' }, { l: 'Avg order', fn: (a, k) => { const g1 = a.group('cust', 'net', { only: k })[0], g2 = a.group('cust', 'n', { only: k })[0]; return g2 && g2.v ? fmtMoney(g1.v / g2.v) : '–'; } }] }] },
   ] },
   { name: 'Margin desk', icon: 'dollar', title: 'Margin desk', sub: 'How do gross profit, costs, discounts and returns compare?', rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
       { l: 'Gross profit (EGP)', m: 'gp', f: 'money', icon: 'dollar', note: 'Net sales less analytical COGS' },
       { l: 'Gross margin', v: (a) => a.ratio('gp', 'net'), f: 'pct', icon: 'pct', note: 'Weighted, not an average of margins' },
       { l: 'Cost of sales (EGP)', m: 'cogs', f: 'money', icon: 'stack', note: 'Analytical allocation' },
@@ -318,17 +320,17 @@ const PAGES = [
       cols: [{ l: 'Net sales', f: 'money' }, { l: 'Discounts', m: 'disc', f: 'money' }, { l: 'Returns', m: 'ret', f: 'money' }, { l: 'Gross profit', m: 'gp', f: 'money' }, { l: 'Margin', fn: (a, k) => { const g1 = a.group('chan', 'gp', { only: k })[0], g2 = a.group('chan', 'net', { only: k })[0]; return g2 && g2.v ? (g1.v / g2.v * 100).toFixed(1) + '%' : '–'; } }] }] },
   ] },
   { name: 'Explorer', icon: 'rows', title: 'Explorer', sub: 'Which transactions sit behind the totals?', rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
       { l: 'Transactions', m: 'n', f: 'int', icon: 'rows', note: 'Simulated records in view' },
       { l: 'Aggregated rows', v: (a) => a.n, f: 'int', icon: 'db', note: 'Month × product × governorate × channel' },
       { l: 'Units', m: 'qty', f: 'int', icon: 'box', note: 'Quantity units' },
       { l: 'Average net sale', v: (a) => (a.sum('n') ? a.sum('net') / a.sum('n') : 0), f: 'money2', icon: 'tag', note: 'Per transaction' },
       { l: 'Average unit price', v: (a) => (a.sum('qty') ? a.sum('net') / a.sum('qty') : 0), f: 'money2', icon: 'tag', note: 'Net sales ÷ units' },
     ] }] },
-    { h: 682, cells: [{ t: 'chart', kind: 'custom', cube: 'sales', w: 1, title: 'Largest transaction groups in view', icon: 'rows', sub: 'sorted by net sales · ' + D.meta.rows.toLocaleString('en-US') + ' source records collapse into these rows', html: (a) => rowsTable(a, 14) }] },
+    { h: 660, cells: [{ t: 'chart', kind: 'custom', cube: 'sales', w: 1, title: 'Largest transaction groups in view', icon: 'rows', sub: 'sorted by net sales · ' + D.meta.rows.toLocaleString('en-US') + ' source records collapse into these rows', html: (a) => rowsTable(a, 14) }] },
   ] },
   { name: 'Financials', icon: 'bank', title: 'Financials', sub: "What do the workbook's reported financial periods show?", rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
       { l: 'Latest reported period', v: () => '9M2026', f: 'raw', icon: 'cal', note: 'Jan – Sep 2026' },
       { l: '9M2026 net sales (EGP)', v: () => D.tables.fin[4].net, f: 'money', icon: 'cash', note: 'Reported, selected figures rounded' },
       { l: 'FY2025 net sales (EGP)', v: () => D.tables.fin[2].net, f: 'money', icon: 'dollar', note: 'Audited actual' },
@@ -336,14 +338,14 @@ const PAGES = [
       { l: 'FY2025 net profit (EGP)', v: () => D.tables.fin[2].np, f: 'money', icon: 'bank', note: 'After tax' },
     ] }] },
     { h: 300, cells: [{ t: 'chart', kind: 'custom', w: 1, title: 'Reported periods, kept separate', icon: 'cal', sub: 'annual and interim periods are never added together', html: () => finTable() }] },
-    { h: 370, cells: [{ t: 'notes', w: 1, title: 'Reported segment split and reconciliation notes', lines: [
+    { h: 360, cells: [{ t: 'notes', w: 1, title: 'Reported segment split and reconciliation notes', lines: [
       'FY2025 reported segments: <b>Dairy Sector EGP ' + (D.tables.seg25[0].net / 1e9).toFixed(2) + 'B</b> · <b>Concentrates & Juices EGP ' + (D.tables.seg25[1].net / 1e9).toFixed(2) + 'B</b> · <b>Other EGP ' + (D.tables.seg25[2].net / 1e6).toFixed(0) + 'M</b>.',
       'The source workbook 9M2025 figure overlaps FY2025. The report keeps the reported figure and does not force it to reconcile with the simulated January–September transactions.',
       'Financial periods on this page are reported values from the supplied workbook and do not respond to the analysis filters, by design. Analytical COGS and gross profit on the other pages are allocations, not observed product-level profitability.',
     ] }] },
   ] },
   { name: 'Data notes', icon: 'brief', title: 'Data notes', sub: 'What is simulated, allocated, reported, or excluded?', rows: [
-    { h: 470, cells: [{ t: 'notes', w: 1, title: 'What is simulated, what is reported', lines: [
+    { h: 456, cells: [{ t: 'notes', w: 1, title: 'What is simulated, what is reported', lines: [
       '<b>Transactions.</b> 100,000 simulated records for portfolio analysis, covering January 2023 to September 2026.',
       '<b>Products and customers.</b> 16 illustrative products across six categories, and 350 fictional customers with illustrative trade formats and geography.',
       '<b>Markets and channels.</b> Allocations made for exploration and filter testing, not observed distribution.',
@@ -579,12 +581,43 @@ function fmtMoney(v) {
     return '<div class="vz"><div class="vzh"><b>' + (block.icon ? '<i class="bi">' + svgi(block.icon, 14) + '</i>' : '') + esc(block.title || '') + '</b>' + (block.sub ? '<em>' + esc(block.sub) + '</em>' : '') + '</div>' + inner + '</div>';
   }
 
+  function timeDim(c) {
+    if (!c || !c.d) return null;
+    return c.d.indexOf('fiscal') >= 0 ? 'fiscal' : (c.d.indexOf('year') >= 0 ? 'year' : (c.d.indexOf('ym') >= 0 ? 'ym' : null));
+  }
+  function spanInfo(a, td) {
+    const ip = a.cube.d.indexOf(td), seen = [];
+    a.rows.forEach((r) => { const x = r[ip]; if (seen.indexOf(x) < 0) seen.push(x); });
+    if (!seen.length) return null;
+    seen.sort((x, y) => x - y);
+    const short = (v) => td === 'fiscal' ? 'FY' + String(D.dims.fiscal[v]).slice(2) : td === 'ym' ? dimLabel('ym', D.dims.ym[v]) : String(D.dims[td][v]);
+    const f1 = short(seen[0]), f2 = short(seen[seen.length - 1]);
+    return { n: seen.length, range: seen.length > 1 ? f1 + '–' + f2 : f2, last: f2 };
+  }
+
   function kpiBlock(block) {
     return '<div class="krow">' + block.items.map((it, i) => {
       const a = it.cube ? A(it.cube) : A(block.cube || F.pages[st.page].cube);
-      const v = typeof it.v === 'function' ? it.v(a) : a.sum(it.m);
+      const td = timeDim(a.cube);
+      const sp = it.m && td ? spanInfo(a, td) : null;
+      let v, lbl = it.l, note = it.note || '';
+      if (typeof it.v === 'function') {
+        v = it.v(a);
+        if (it.agg && sp && sp.n > 1) lbl = it.l + ' \u00b7 ' + sp.n + (td === 'ym' ? '-mo total' : '-yr total');
+      }
+      else if (it.lt && td) {
+        const g = a.group(td, it.m, { sort: 'dim' });
+        v = g.length ? g[g.length - 1].v : 0;
+        if (sp) { lbl = it.l + ' \u00b7 ' + sp.last; if (!/latest/i.test(note)) note = 'Latest year in view' + (note ? ' \u00b7 ' + note : ''); }
+      } else {
+        v = a.sum(it.m);
+        if (sp && it.win !== false && sp.n > 1) {
+          lbl = it.l + ' \u00b7 ' + sp.n + (td === 'ym' ? '-mo total' : '-yr total');
+          if (!/\b(19|20)\d{2}\b/.test(note)) note = sp.range + (note ? ' \u00b7 ' + note : '');
+        }
+      }
       const txt = it.f === 'money' && Math.abs(v) >= 1e3 ? f(it.f)(v) : f(it.f || 'money')(v);
-      return '<div class="kpi" style="--c:' + (PAL[i % PAL.length]) + '"><i class="kic">' + svgi(it.icon || 'up', 18) + '</i><span class="kl">' + esc(it.l) + '</span><span class="kv"' + (isFinite(v) ? ' data-v="' + v + '" data-fmt="' + (it.f || 'money') + '"' : ' data-txt="1"') + '>' + txt + '</span><span class="ks">' + esc(it.note || '') + '</span></div>';
+      return '<div class="kpi" style="--c:' + (PAL[i % PAL.length]) + '"><i class="kic">' + svgi(it.icon || 'up', 18) + '</i><span class="kl">' + esc(lbl) + '</span><span class="kv"' + (isFinite(v) ? ' data-v="' + v + '" data-fmt="' + (it.f || 'money') + '"' : ' data-txt="1"') + '>' + txt + '</span><span class="ks">' + esc(note) + '</span></div>';
     }).join('') + '</div>';
   }
 

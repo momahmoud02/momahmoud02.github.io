@@ -55,14 +55,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070F;font-family:'I
 .lg{display:flex;gap:14px;font-size:10.5px;color:#8FA1C6;font-weight:600;flex:none;padding-top:4px}
 .lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
 .krow{display:flex;gap:12px;width:100%}
-.kpi{flex:1;min-width:0;position:relative;border-radius:16px;padding:12px 14px 11px 16px;overflow:hidden;color:#fff;
+.kpi{flex:1;min-width:0;position:relative;border-radius:16px;padding:9px 13px 8px 15px;overflow:hidden;color:#fff;
  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,rgba(18,26,48,.96)),rgba(10,16,32,.96));border:1px solid color-mix(in srgb,var(--c) 34%,rgba(255,255,255,.08));box-shadow:0 14px 30px rgba(0,0,0,.42);animation:in .3s ease-out both}
 .kpi:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 16px var(--c)}
 .kpi:after{content:'';position:absolute;right:-30px;top:-40px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 60%,transparent),transparent 70%);opacity:.35}
 .kic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;background:color-mix(in srgb,var(--c) 55%,rgba(255,255,255,.12));border:1px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--c) 40%,transparent);margin-bottom:6px;position:relative;z-index:1}
 .kpi .kl{font-size:11.5px;font-weight:700;color:#DCE6FA;display:block;position:relative;z-index:1}
-.kpi .kv{font-size:26px;white-space:nowrap;font-weight:800;display:block;letter-spacing:-.02em;margin-top:1px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
-.kpi .ks{font-size:10px;color:#8FA1C6;display:block;margin-top:1px;position:relative;z-index:1;line-height:1.25}
+.kpi .kv{font-size:24px;white-space:nowrap;font-weight:800;display:block;letter-spacing:-.02em;margin-top:1px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.kpi .kic{display:block;margin-bottom:1px}
+.kpi .kic svg{width:16px;height:16px}
+.kpi .ks{font-size:9.5px;color:#8FA1C6;display:block;margin-top:1px;position:relative;z-index:1;line-height:1.25}
 .nrow{display:flex;gap:12px;width:100%}
 .nt{all:unset;cursor:pointer;flex:1;min-width:0;position:relative;border-radius:16px;padding:14px;overflow:hidden;
  background:linear-gradient(170deg,rgba(24,34,62,.86),rgba(11,17,34,.90));border:1px solid rgba(255,255,255,.09);transition:transform .18s,box-shadow .18s,border-color .18s}
@@ -183,7 +185,7 @@ const NOTE = 'Financial figures come from Apple public annual reports for FY2021
 
 const PAGES = [
   { name: 'Home', icon: 'home', eyebrow: 'APPLE REVENUE ATLAS', title: 'Five years in one view', sub: 'Revenue, profit and cash across FY2021 to FY2025, with markets, products and hubs behind them', filters: ['fiscal'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
       { l: 'Revenue (USD)', m: 'rev', f: 'usd', icon: 'cash', note: 'Total net sales' },
       { l: 'Gross profit (USD)', m: 'gp', f: 'usd', icon: 'dollar', note: 'Revenue less cost of revenue' },
       { l: 'Gross margin', v: (a) => a.ratio('gp', 'rev'), f: 'pct', icon: 'pct', note: 'Gross profit ÷ revenue' },
@@ -199,7 +201,7 @@ const PAGES = [
       { page: 4, icon: 'brief', title: 'Financials', desc: 'Income statement, balance sheet and cash flow', v: () => D.meta.years.length + ' fiscal years' },
       { page: 5, icon: 'rows', title: 'Data notes', desc: 'Sources, definitions and what the model holds', v: () => 'Read before quoting' },
     ] }] },
-    { h: 330, cells: [{ t: 'notes', w: 1, title: 'How to read this report', lines: [
+    { h: 320, cells: [{ t: 'notes', w: 1, title: 'How to read this report', lines: [
       '<b>Scope.</b> Five fiscal years, FY2021 to FY2025. Apple fiscal years end on the last Saturday of September, which puts the FY2021 close on 25 September 2021 and FY2025 on 27 September 2025.',
       '<b>Consolidated.</b> The income statement, balance sheet and cash flow pages read the reported annual figures. The trend, product and hub pages read the same five years split by category and by market.',
       '<b>Filters.</b> Fiscal year applies everywhere. Region and country apply to the hub pages, product category to the products page; a filter that cannot answer a page is not shown there.',
@@ -207,7 +209,7 @@ const PAGES = [
     ] }] },
   ] },
   { name: 'Trend', icon: 'trend', title: 'Revenue and net profit trend', sub: 'How has the top line and the bottom line moved across five fiscal years?', filters: ['fiscal'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
       { l: 'Revenue (USD)', m: 'rev', f: 'usd', icon: 'cash', note: 'In view' },
       { l: 'Net income (USD)', m: 'ni', f: 'usd', icon: 'up', note: 'In view' },
       { l: 'Net margin', v: (a) => a.ratio('ni', 'rev'), f: 'pct', icon: 'pct', note: 'Net income ÷ revenue' },
@@ -223,7 +225,7 @@ const PAGES = [
         { l: 'Diluted EPS', fn: (a, k) => { const x = a.group('fiscal', 'epsc', { only: k })[0]; return x ? '$' + (x.v / 100).toFixed(2) : '–'; } }] }] },
   ] },
   { name: 'Products', icon: 'layers', title: 'Revenue mix by product', sub: 'Which categories carry the revenue, and at what gross margin? The category split is the workbook allocation and can run above the reported statement total', filters: ['fiscal', 'cat'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'prod', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'prod', w: 1, items: [
       { l: 'Product revenue (USD)', m: 'rev', f: 'usd', icon: 'cash', note: 'Sum of categories in view' },
       { l: 'Gross profit (USD)', m: 'gp', f: 'usd', icon: 'dollar', note: 'At estimated category margin' },
       { l: 'Gross margin', v: (a) => a.ratio('gp', 'rev'), f: 'pct', icon: 'pct', note: 'Weighted across categories' },
@@ -240,7 +242,7 @@ const PAGES = [
         { l: 'Gross margin', fn: (a, k) => { const x = a.group('cat', 'gp', { only: k })[0], y = a.group('cat', 'rev', { only: k })[0]; return y && y.v ? (x.v / y.v * 100).toFixed(1) + '%' : '–'; } }] }] },
   ] },
   { name: 'Hubs', icon: 'globe', title: 'Top global hubs', sub: 'Which markets and regions hold the revenue?', filters: ['fiscal', 'region', 'country'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'geo', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'geo', w: 1, items: [
       { l: 'Revenue in view (USD)', m: 'rev', f: 'usd', icon: 'cash', note: 'Market allocation' },
       { l: 'Markets', v: (a) => a.distinct('country'), f: 'int', icon: 'pin', note: 'Countries in view' },
       { l: 'Regions', v: (a) => a.distinct('region'), f: 'int', icon: 'globe', note: 'Regions in view' },
@@ -258,12 +260,12 @@ const PAGES = [
         { l: 'Share', fn: (a, k) => { const x = a.group('country', 'rev', { only: k })[0]; const t = a.sum('rev'); return t ? (x.v / t * 100).toFixed(1) + '%' : '–'; } }] }] },
   ] },
   { name: 'Financials', icon: 'brief', title: 'Financials', sub: 'The reported statements behind the headline figures', filters: ['fiscal'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
       { l: 'Revenue (USD)', m: 'rev', f: 'usd', icon: 'cash', note: 'Net sales' },
       { l: 'Operating income (USD)', m: 'op', f: 'usd', icon: 'dollar', note: 'After operating expenses' },
       { l: 'Net income (USD)', m: 'ni', f: 'usd', icon: 'up', note: 'After tax' },
       { l: 'Diluted EPS', v: (a) => (a.sum('one') ? a.sum('epsc') / a.sum('one') / 100 : 0), f: 'dec2', icon: 'tag', note: 'USD per share, averaged over years in view' },
-      { l: 'Total assets (USD)', m: 'ta', f: 'usd', icon: 'stack', note: 'Balance sheet, year end' },
+      { l: 'Total assets (USD)', m: 'ta', lt: 1, f: 'usd', icon: 'stack', note: 'Balance sheet, year end' },
     ] }] },
     { h: 300, cells: [{ t: 'chart', kind: 'table', cube: 'fin', dim: 'fiscal', m: 'rev', top: 12, w: 1, title: 'Income statement', icon: 'brief', sub: 'USD, fiscal year', dimLabel: 'Fiscal year', sortBy: 'one',
       cols: [{ l: 'Revenue', f: 'usd2' }, { l: 'Cost of revenue', m: 'cogs', f: 'usd2' }, { l: 'Gross profit', m: 'gp', f: 'usd2' },
@@ -279,7 +281,7 @@ const PAGES = [
     ] },
   ] },
   { name: 'Data notes', icon: 'rows', title: 'Data notes', sub: 'Where the numbers come from and what they do not say', filters: ['fiscal'], rows: [
-    { h: 400, cells: [{ t: 'notes', w: 1, title: 'The model behind these pages', lines: [
+    { h: 386, cells: [{ t: 'notes', w: 1, title: 'The model behind these pages', lines: [
       '<b>Sources.</b> Income statement, balance sheet and cash flow are the reported annual figures for FY2021 to FY2025. Product and geographic revenue are the workbook allocation of the same years across ' + D.dims.cat.length + ' product categories and ' + D.meta.countries + ' markets in ' + D.meta.regions + ' regions.',
       '<b>Reconciliation.</b> The mix pages read the workbook allocation, which is not forced to the statement. Category revenue ties to reported revenue in FY2021 and FY2022 and runs 2% to 2.8% above it in FY2023 to FY2025. The market allocation ties in every year except FY2022, where it sits 5,000M above the statement. The statement pages keep the reported figures and are never adjusted to match a mix page; the products page shows the difference as its own card so the two are never read as one number.',
       '<b>Gross margin by product</b> is an estimate per category in the workbook, not a reported segment margin. Category gross profit is revenue times that estimate.',
@@ -511,12 +513,43 @@ CFG.pages = PAGES;
     return '<div class="vz"><div class="vzh"><b>' + (block.icon ? '<i class="bi">' + svgi(block.icon, 14) + '</i>' : '') + esc(block.title || '') + '</b>' + (block.sub ? '<em>' + esc(block.sub) + '</em>' : '') + '</div>' + inner + '</div>';
   }
 
+  function timeDim(c) {
+    if (!c || !c.d) return null;
+    return c.d.indexOf('fiscal') >= 0 ? 'fiscal' : (c.d.indexOf('year') >= 0 ? 'year' : (c.d.indexOf('ym') >= 0 ? 'ym' : null));
+  }
+  function spanInfo(a, td) {
+    const ip = a.cube.d.indexOf(td), seen = [];
+    a.rows.forEach((r) => { const x = r[ip]; if (seen.indexOf(x) < 0) seen.push(x); });
+    if (!seen.length) return null;
+    seen.sort((x, y) => x - y);
+    const short = (v) => td === 'fiscal' ? 'FY' + String(D.dims.fiscal[v]).slice(2) : td === 'ym' ? dimLabel('ym', D.dims.ym[v]) : String(D.dims[td][v]);
+    const f1 = short(seen[0]), f2 = short(seen[seen.length - 1]);
+    return { n: seen.length, range: seen.length > 1 ? f1 + '–' + f2 : f2, last: f2 };
+  }
+
   function kpiBlock(block) {
     return '<div class="krow">' + block.items.map((it, i) => {
       const a = it.cube ? A(it.cube) : A(block.cube || F.pages[st.page].cube);
-      const v = typeof it.v === 'function' ? it.v(a) : a.sum(it.m);
+      const td = timeDim(a.cube);
+      const sp = it.m && td ? spanInfo(a, td) : null;
+      let v, lbl = it.l, note = it.note || '';
+      if (typeof it.v === 'function') {
+        v = it.v(a);
+        if (it.agg && sp && sp.n > 1) lbl = it.l + ' \u00b7 ' + sp.n + (td === 'ym' ? '-mo total' : '-yr total');
+      }
+      else if (it.lt && td) {
+        const g = a.group(td, it.m, { sort: 'dim' });
+        v = g.length ? g[g.length - 1].v : 0;
+        if (sp) { lbl = it.l + ' \u00b7 ' + sp.last; if (!/latest/i.test(note)) note = 'Latest year in view' + (note ? ' \u00b7 ' + note : ''); }
+      } else {
+        v = a.sum(it.m);
+        if (sp && it.win !== false && sp.n > 1) {
+          lbl = it.l + ' \u00b7 ' + sp.n + (td === 'ym' ? '-mo total' : '-yr total');
+          if (!/\b(19|20)\d{2}\b/.test(note)) note = sp.range + (note ? ' \u00b7 ' + note : '');
+        }
+      }
       const txt = it.f === 'money' && Math.abs(v) >= 1e3 ? f(it.f)(v) : f(it.f || 'money')(v);
-      return '<div class="kpi" style="--c:' + (PAL[i % PAL.length]) + '"><i class="kic">' + svgi(it.icon || 'up', 18) + '</i><span class="kl">' + esc(it.l) + '</span><span class="kv"' + (isFinite(v) ? ' data-v="' + v + '" data-fmt="' + (it.f || 'money') + '"' : ' data-txt="1"') + '>' + txt + '</span><span class="ks">' + esc(it.note || '') + '</span></div>';
+      return '<div class="kpi" style="--c:' + (PAL[i % PAL.length]) + '"><i class="kic">' + svgi(it.icon || 'up', 18) + '</i><span class="kl">' + esc(lbl) + '</span><span class="kv"' + (isFinite(v) ? ' data-v="' + v + '" data-fmt="' + (it.f || 'money') + '"' : ' data-txt="1"') + '>' + txt + '</span><span class="ks">' + esc(note) + '</span></div>';
     }).join('') + '</div>';
   }
 

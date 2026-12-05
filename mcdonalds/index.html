@@ -55,14 +55,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070F;font-family:'I
 .lg{display:flex;gap:14px;font-size:10.5px;color:#8FA1C6;font-weight:600;flex:none;padding-top:4px}
 .lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
 .krow{display:flex;gap:12px;width:100%}
-.kpi{flex:1;min-width:0;position:relative;border-radius:16px;padding:12px 14px 11px 16px;overflow:hidden;color:#fff;
+.kpi{flex:1;min-width:0;position:relative;border-radius:16px;padding:9px 13px 8px 15px;overflow:hidden;color:#fff;
  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,rgba(18,26,48,.96)),rgba(10,16,32,.96));border:1px solid color-mix(in srgb,var(--c) 34%,rgba(255,255,255,.08));box-shadow:0 14px 30px rgba(0,0,0,.42);animation:in .3s ease-out both}
 .kpi:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 16px var(--c)}
 .kpi:after{content:'';position:absolute;right:-30px;top:-40px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 60%,transparent),transparent 70%);opacity:.35}
 .kic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;background:color-mix(in srgb,var(--c) 55%,rgba(255,255,255,.12));border:1px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--c) 40%,transparent);margin-bottom:6px;position:relative;z-index:1}
 .kpi .kl{font-size:11.5px;font-weight:700;color:#DCE6FA;display:block;position:relative;z-index:1}
-.kpi .kv{font-size:26px;white-space:nowrap;font-weight:800;display:block;letter-spacing:-.02em;margin-top:1px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
-.kpi .ks{font-size:10px;color:#8FA1C6;display:block;margin-top:1px;position:relative;z-index:1;line-height:1.25}
+.kpi .kv{font-size:24px;white-space:nowrap;font-weight:800;display:block;letter-spacing:-.02em;margin-top:1px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.kpi .kic{display:block;margin-bottom:1px}
+.kpi .kic svg{width:16px;height:16px}
+.kpi .ks{font-size:9.5px;color:#8FA1C6;display:block;margin-top:1px;position:relative;z-index:1;line-height:1.25}
 .nrow{display:flex;gap:12px;width:100%}
 .nt{all:unset;cursor:pointer;flex:1;min-width:0;position:relative;border-radius:16px;padding:14px;overflow:hidden;
  background:linear-gradient(170deg,rgba(24,34,62,.86),rgba(11,17,34,.90));border:1px solid rgba(255,255,255,.09);transition:transform .18s,box-shadow .18s,border-color .18s}
@@ -183,7 +185,7 @@ const NOTE = "Figures come from the FY2021-FY2025 workbook supplied with this pr
 
 const PAGES = [
   { name: 'Home', icon: 'home', eyebrow: "MCDONALD'S STORE ECONOMICS", title: 'Five years of growth, franchising and cash', sub: 'How ownership, revenue mix and capital investment shape profit and cash, FY2021 to FY2025', filters: ['fiscal'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
       { l: 'Corporate revenue', m: 'rev', f: 'usd', icon: 'cash', note: 'Years in view' },
       { l: 'Operating margin', v: (a) => a.ratio('oi', 'rev'), f: 'pct', icon: 'pct', note: 'Operating income ÷ revenue' },
       { l: 'Restaurants', cube: 'cnt', v: (a) => (a.sum('one') ? a.sum('total') / a.sum('one') : 0), f: 'int', icon: 'store', note: 'Average of year-end counts in view' },
@@ -207,7 +209,7 @@ const PAGES = [
     ] }] },
   ] },
   { name: 'Executive overview', icon: 'trend', title: 'Executive overview', sub: 'How did revenue, operating income and the segments move across five years?', filters: ['fiscal', 'segment'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
       { l: 'Revenue', m: 'rev', f: 'usd', icon: 'cash', note: 'Corporate revenue' },
       { l: 'Operating income', m: 'oi', f: 'usd', icon: 'dollar', note: 'After restaurant and G&A costs' },
       { l: 'Operating margin', v: (a) => a.ratio('oi', 'rev'), f: 'pct', icon: 'pct', note: 'Weighted' },
@@ -221,7 +223,7 @@ const PAGES = [
         { l: 'Operating margin', fn: (a, k) => { const x = a.group('segment', 'oi', { only: k })[0], y = a.group('segment', 'rev', { only: k })[0]; return y && y.v ? (x.v / y.v * 100).toFixed(1) + '%' : '–'; } }] }] },
   ] },
   { name: 'Revenue & franchise engine', icon: 'pie', title: 'Revenue and franchise engine', sub: 'What is the revenue made of, and who owns the restaurants that make it?', filters: ['fiscal'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'fin', w: 1, items: [
       { l: 'Revenue', m: 'rev', f: 'usd', icon: 'cash', note: 'Corporate revenue' },
       { l: 'Franchised revenue', m: 'fr', f: 'usd', icon: 'store', note: 'Rent and royalty based' },
       { l: 'Franchised revenue share', v: (a) => a.ratio('fr', 'rev'), f: 'pct', icon: 'pie', note: 'Of corporate revenue' },
@@ -242,7 +244,7 @@ const PAGES = [
         { l: 'Franchised share', fn: (a, k) => { const x = a.group('fiscal', 'fr', { only: k })[0], y = a.group('fiscal', 'rev', { only: k })[0]; return y && y.v ? (x.v / y.v * 100).toFixed(1) + '%' : '–'; } }] }] },
   ] },
   { name: 'Margins & cash', icon: 'brief', title: 'Margins and cash', sub: 'Where does the revenue go, and how much of the profit turns into cash?', filters: ['fiscal'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'cash', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'cash', w: 1, items: [
       { l: 'Operating margin', cube: 'fin', v: (a) => a.ratio('oi', 'rev'), f: 'pct', icon: 'pct', note: 'Operating income ÷ revenue' },
       { l: 'Net margin', cube: 'fin', v: (a) => a.ratio('ni', 'rev'), f: 'pct', icon: 'up', note: 'Net income ÷ revenue' },
       { l: 'Free cash flow', m: 'fcf', f: 'usd', icon: 'pulse', note: 'Operating cash less capex' },
@@ -260,14 +262,14 @@ const PAGES = [
         { l: 'Net income', m: 'ni', f: 'usd2' }] }] },
   ] },
   { name: 'Footprint & growth', icon: 'store', title: 'Footprint and growth', sub: 'How is the network growing, and where does it sit today?', filters: ['fiscal', 'region', 'segment', 'market'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'cnt', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'cnt', w: 1, items: [
       { l: 'Restaurants', v: (a) => (a.sum('one') ? a.sum('total') / a.sum('one') : 0), f: 'int', icon: 'store', note: 'Average of year-end counts in view' },
       { l: 'Net openings', cube: 'dev', m: 'net', f: 'int', icon: 'up', note: 'Opened less closed' },
       { l: 'Restaurants opened', cube: 'dev', m: 'open', f: 'int', icon: 'target', note: 'In view' },
       { l: 'Restaurants closed', cube: 'dev', m: 'close', f: 'int', icon: 'alert', note: 'In view' },
       { l: 'Franchised share', v: (a) => a.ratio('frn', 'total'), f: 'pct', icon: 'pie', note: 'Franchised ÷ total' },
     ] }] },
-    { h: 230, cells: [
+    { h: 222, cells: [
       { t: 'chart', kind: 'line', cube: 'dev', dim: 'fiscal', m: 'open', w: 1, title: 'Restaurants opened', icon: 'target', sub: 'by fiscal year', fmt: 'int' },
       { t: 'chart', kind: 'line', cube: 'dev', dim: 'fiscal', m: 'close', w: 1, title: 'Restaurants closed', icon: 'alert', sub: 'by fiscal year', fmt: 'int' },
     ] },
@@ -512,12 +514,43 @@ CFG.pages = PAGES;
     return '<div class="vz"><div class="vzh"><b>' + (block.icon ? '<i class="bi">' + svgi(block.icon, 14) + '</i>' : '') + esc(block.title || '') + '</b>' + (block.sub ? '<em>' + esc(block.sub) + '</em>' : '') + '</div>' + inner + '</div>';
   }
 
+  function timeDim(c) {
+    if (!c || !c.d) return null;
+    return c.d.indexOf('fiscal') >= 0 ? 'fiscal' : (c.d.indexOf('year') >= 0 ? 'year' : (c.d.indexOf('ym') >= 0 ? 'ym' : null));
+  }
+  function spanInfo(a, td) {
+    const ip = a.cube.d.indexOf(td), seen = [];
+    a.rows.forEach((r) => { const x = r[ip]; if (seen.indexOf(x) < 0) seen.push(x); });
+    if (!seen.length) return null;
+    seen.sort((x, y) => x - y);
+    const short = (v) => td === 'fiscal' ? 'FY' + String(D.dims.fiscal[v]).slice(2) : td === 'ym' ? dimLabel('ym', D.dims.ym[v]) : String(D.dims[td][v]);
+    const f1 = short(seen[0]), f2 = short(seen[seen.length - 1]);
+    return { n: seen.length, range: seen.length > 1 ? f1 + '–' + f2 : f2, last: f2 };
+  }
+
   function kpiBlock(block) {
     return '<div class="krow">' + block.items.map((it, i) => {
       const a = it.cube ? A(it.cube) : A(block.cube || F.pages[st.page].cube);
-      const v = typeof it.v === 'function' ? it.v(a) : a.sum(it.m);
+      const td = timeDim(a.cube);
+      const sp = it.m && td ? spanInfo(a, td) : null;
+      let v, lbl = it.l, note = it.note || '';
+      if (typeof it.v === 'function') {
+        v = it.v(a);
+        if (it.agg && sp && sp.n > 1) lbl = it.l + ' \u00b7 ' + sp.n + (td === 'ym' ? '-mo total' : '-yr total');
+      }
+      else if (it.lt && td) {
+        const g = a.group(td, it.m, { sort: 'dim' });
+        v = g.length ? g[g.length - 1].v : 0;
+        if (sp) { lbl = it.l + ' \u00b7 ' + sp.last; if (!/latest/i.test(note)) note = 'Latest year in view' + (note ? ' \u00b7 ' + note : ''); }
+      } else {
+        v = a.sum(it.m);
+        if (sp && it.win !== false && sp.n > 1) {
+          lbl = it.l + ' \u00b7 ' + sp.n + (td === 'ym' ? '-mo total' : '-yr total');
+          if (!/\b(19|20)\d{2}\b/.test(note)) note = sp.range + (note ? ' \u00b7 ' + note : '');
+        }
+      }
       const txt = it.f === 'money' && Math.abs(v) >= 1e3 ? f(it.f)(v) : f(it.f || 'money')(v);
-      return '<div class="kpi" style="--c:' + (PAL[i % PAL.length]) + '"><i class="kic">' + svgi(it.icon || 'up', 18) + '</i><span class="kl">' + esc(it.l) + '</span><span class="kv"' + (isFinite(v) ? ' data-v="' + v + '" data-fmt="' + (it.f || 'money') + '"' : ' data-txt="1"') + '>' + txt + '</span><span class="ks">' + esc(it.note || '') + '</span></div>';
+      return '<div class="kpi" style="--c:' + (PAL[i % PAL.length]) + '"><i class="kic">' + svgi(it.icon || 'up', 18) + '</i><span class="kl">' + esc(lbl) + '</span><span class="kv"' + (isFinite(v) ? ' data-v="' + v + '" data-fmt="' + (it.f || 'money') + '"' : ' data-txt="1"') + '>' + txt + '</span><span class="ks">' + esc(note) + '</span></div>';
     }).join('') + '</div>';
   }
 

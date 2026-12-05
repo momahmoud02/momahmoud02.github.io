@@ -55,14 +55,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070F;font-family:'I
 .lg{display:flex;gap:14px;font-size:10.5px;color:#8FA1C6;font-weight:600;flex:none;padding-top:4px}
 .lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
 .krow{display:flex;gap:12px;width:100%}
-.kpi{flex:1;min-width:0;position:relative;border-radius:16px;padding:12px 14px 11px 16px;overflow:hidden;color:#fff;
+.kpi{flex:1;min-width:0;position:relative;border-radius:16px;padding:9px 13px 8px 15px;overflow:hidden;color:#fff;
  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,rgba(18,26,48,.96)),rgba(10,16,32,.96));border:1px solid color-mix(in srgb,var(--c) 34%,rgba(255,255,255,.08));box-shadow:0 14px 30px rgba(0,0,0,.42);animation:in .3s ease-out both}
 .kpi:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 16px var(--c)}
 .kpi:after{content:'';position:absolute;right:-30px;top:-40px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 60%,transparent),transparent 70%);opacity:.35}
 .kic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;background:color-mix(in srgb,var(--c) 55%,rgba(255,255,255,.12));border:1px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--c) 40%,transparent);margin-bottom:6px;position:relative;z-index:1}
 .kpi .kl{font-size:11.5px;font-weight:700;color:#DCE6FA;display:block;position:relative;z-index:1}
-.kpi .kv{font-size:26px;white-space:nowrap;font-weight:800;display:block;letter-spacing:-.02em;margin-top:1px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
-.kpi .ks{font-size:10px;color:#8FA1C6;display:block;margin-top:1px;position:relative;z-index:1;line-height:1.25}
+.kpi .kv{font-size:24px;white-space:nowrap;font-weight:800;display:block;letter-spacing:-.02em;margin-top:1px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.kpi .kic{display:block;margin-bottom:1px}
+.kpi .kic svg{width:16px;height:16px}
+.kpi .ks{font-size:9.5px;color:#8FA1C6;display:block;margin-top:1px;position:relative;z-index:1;line-height:1.25}
 .nrow{display:flex;gap:12px;width:100%}
 .nt{all:unset;cursor:pointer;flex:1;min-width:0;position:relative;border-radius:16px;padding:14px;overflow:hidden;
  background:linear-gradient(170deg,rgba(24,34,62,.86),rgba(11,17,34,.90));border:1px solid rgba(255,255,255,.09);transition:transform .18s,box-shadow .18s,border-color .18s}
@@ -186,7 +188,7 @@ const NOTE = 'Representative supply chain model: company and customer names are 
 
 const PAGES = [
   { name: 'Home', icon: 'home', eyebrow: 'SAMSUNG SUPPLY CHAIN', title: 'Procurement to customer', sub: 'Six pages connecting sales, production, procurement, inventory and shipment', filters: ['year', 'q'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
       { l: 'Net revenue (USD)', m: 'net', f: 'money', icon: 'cash', note: 'Sales orders in view' },
       { l: 'Profit (USD)', m: 'profit', f: 'money', icon: 'dollar', note: 'Net revenue less total cost' },
       { l: 'Profit margin', v: (a) => a.ratio('profit', 'net'), f: 'pct', icon: 'pct', note: 'Weighted' },
@@ -203,7 +205,7 @@ const PAGES = [
       { page: 5, icon: 'users', title: 'Customer', desc: 'Revenue, profit and perfect order rate by customer', v: (a) => D.dims.cust.length + ' customers' },
       { page: 6, icon: 'brief', title: 'Data notes', desc: 'What the model contains and what it does not', v: () => 'Read before quoting' },
     ] }] },
-    { h: 330, cells: [{ t: 'notes', w: 1, title: 'How to read this report', lines: [
+    { h: 320, cells: [{ t: 'notes', w: 1, title: 'How to read this report', lines: [
       '<b>Model.</b> Five fact tables and five dimensions on a star schema: ' + D.meta.sales_rows.toLocaleString('en-US') + ' sales orders, ' + D.meta.ship_rows.toLocaleString('en-US') + ' shipments, 4,500 production runs, 2,200 purchase orders and 1,152 inventory snapshots, across 24 months.',
       '<b>Pages</b> carry only the filters that apply to their data, so a customer filter never appears on a procurement page where it would be meaningless.',
       '<b>Perfect order rate</b> is Delivered ÷ all shipments in view. Delay days are delivery date minus ship date.',
@@ -211,7 +213,7 @@ const PAGES = [
     ] }] },
   ] },
   { name: 'Overview', icon: 'trend', title: 'Overview', sub: 'How does revenue build up across products, categories and channels?', filters: ['year', 'q', 'cat', 'chan'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
       { l: 'Gross revenue (USD)', m: 'gross', f: 'money', icon: 'cash', note: 'Before discount' },
       { l: 'Net revenue (USD)', m: 'net', f: 'money', icon: 'dollar', note: 'After discount' },
       { l: 'Profit (USD)', m: 'profit', f: 'money', icon: 'up', note: 'Net revenue less cost' },
@@ -226,7 +228,7 @@ const PAGES = [
     ] },
   ] },
   { name: 'Supplier', icon: 'factory', title: 'Supplier', sub: 'Who supplies, how long they take, and how good their quality is?', filters: ['year', 'q', 'cat'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'proc', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'proc', w: 1, items: [
       { l: 'Procurement spend (USD)', m: 'cost', f: 'money', icon: 'cash', note: 'Purchase orders in view' },
       { l: 'Average lead time', v: (a) => (a.sum('n') ? a.sum('lead') / a.sum('n') : 0), f: 'dec1', icon: 'clock', note: 'Days, per purchase order' },
       { l: 'Average quality score', v: (a) => (a.sum('n') ? a.sum('qs') / 10 / a.sum('n') : 0), f: 'dec1', icon: 'check', note: 'Out of 100' },
@@ -243,7 +245,7 @@ const PAGES = [
         { l: 'Quality', fn: (a, k) => { const g1 = a.group('sup', 'qs', { only: k })[0], g2 = a.group('sup', 'n', { only: k })[0]; return g2 && g2.v ? (g1.v / 10 / g2.v).toFixed(1) : '–'; } }] }] },
   ] },
   { name: 'Inventory', icon: 'stack', title: 'Inventory', sub: 'Where is stock sitting, and how far is it from safety stock?', filters: ['year', 'q', 'cat', 'fac'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'inv', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'inv', w: 1, items: [
       { l: 'Stock on hand', m: 'stock', f: 'int', icon: 'stack', note: 'Sum of snapshots in view' },
       { l: 'Safety stock', m: 'safe', f: 'int', icon: 'shield', note: 'Required minimum' },
       { l: 'Stock above safety', v: (a) => (a.sum('safe') ? (a.sum('stock') - a.sum('safe')) / a.sum('safe') : 0), f: 'pct', icon: 'up', note: 'Headroom over safety stock' },
@@ -259,7 +261,7 @@ const PAGES = [
         { l: 'Above safety', fn: (a, k) => { const g1 = a.group('fac', 'stock', { only: k })[0], g2 = a.group('fac', 'safe', { only: k })[0]; return g2 && g2.v ? ((g1.v - g2.v) / g2.v * 100).toFixed(1) + '%' : '–'; } }] }] },
   ] },
   { name: 'Shipment', icon: 'truck', title: 'Shipment', sub: 'Which carriers deliver, and what does delay cost in time?', filters: ['year', 'q', 'cat', 'carrier'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'ship', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'ship', w: 1, items: [
       { l: 'Shipments', m: 'n', f: 'int', icon: 'truck', note: 'Records in view' },
       { l: 'Perfect order rate', v: (a) => a.ratio('ok', 'n'), f: 'pct', icon: 'check', note: 'Delivered ÷ all shipments' },
       { l: 'Delayed shipments', m: 'late', f: 'int', icon: 'alert', note: 'Status delayed' },
@@ -275,7 +277,7 @@ const PAGES = [
         { l: 'Delivered', m: 'ok', f: 'int' }, { l: 'Delayed', m: 'late', f: 'int' }, { l: 'Cost', m: 'cost', f: 'money' }] }] },
   ] },
   { name: 'Customer', icon: 'users', title: 'Customer', sub: 'Who buys, what do they earn us, and how well do we deliver to them?', filters: ['year', 'q', 'cat', 'cust', 'chan'], rows: [
-    { h: 92, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
+    { h: 112, cells: [{ t: 'kpi', cube: 'sales', w: 1, items: [
       { l: 'Gross revenue (USD)', m: 'gross', f: 'money', icon: 'cash', note: 'Before discount' },
       { l: 'Net revenue (USD)', m: 'net', f: 'money', icon: 'dollar', note: 'After discount' },
       { l: 'Profit (USD)', m: 'profit', f: 'money', icon: 'up', note: 'Net revenue less cost' },
@@ -292,7 +294,7 @@ const PAGES = [
         { l: 'Margin', fn: (a, k) => { const g1 = a.group('cust', 'profit', { only: k })[0], g2 = a.group('cust', 'net', { only: k })[0]; return g2 && g2.v ? (g1.v / g2.v * 100).toFixed(1) + '%' : '–'; } }] }] },
   ] },
   { name: 'Data notes', icon: 'brief', title: 'Data notes', sub: 'What the model contains, and what it does not', filters: ['year', 'q'], rows: [
-    { h: 400, cells: [{ t: 'notes', w: 1, title: 'The model behind these pages', lines: [
+    { h: 386, cells: [{ t: 'notes', w: 1, title: 'The model behind these pages', lines: [
       '<b>Star schema.</b> Five fact tables and five dimensions: sales orders, shipments, production runs, purchase orders and inventory snapshots, joined to date, product, customer, facility and supplier.',
       '<b>Coverage.</b> Two calendar years, January 2023 to December 2024, at monthly grain across 16 products, 5 customers, 6 facilities, 7 suppliers and 9 carriers.',
       '<b>Illustrative names.</b> Company and customer names are illustrative. ' + NOTE,
@@ -523,12 +525,43 @@ CFG.pages = PAGES;
     return '<div class="vz"><div class="vzh"><b>' + (block.icon ? '<i class="bi">' + svgi(block.icon, 14) + '</i>' : '') + esc(block.title || '') + '</b>' + (block.sub ? '<em>' + esc(block.sub) + '</em>' : '') + '</div>' + inner + '</div>';
   }
 
+  function timeDim(c) {
+    if (!c || !c.d) return null;
+    return c.d.indexOf('fiscal') >= 0 ? 'fiscal' : (c.d.indexOf('year') >= 0 ? 'year' : (c.d.indexOf('ym') >= 0 ? 'ym' : null));
+  }
+  function spanInfo(a, td) {
+    const ip = a.cube.d.indexOf(td), seen = [];
+    a.rows.forEach((r) => { const x = r[ip]; if (seen.indexOf(x) < 0) seen.push(x); });
+    if (!seen.length) return null;
+    seen.sort((x, y) => x - y);
+    const short = (v) => td === 'fiscal' ? 'FY' + String(D.dims.fiscal[v]).slice(2) : td === 'ym' ? dimLabel('ym', D.dims.ym[v]) : String(D.dims[td][v]);
+    const f1 = short(seen[0]), f2 = short(seen[seen.length - 1]);
+    return { n: seen.length, range: seen.length > 1 ? f1 + '–' + f2 : f2, last: f2 };
+  }
+
   function kpiBlock(block) {
     return '<div class="krow">' + block.items.map((it, i) => {
       const a = it.cube ? A(it.cube) : A(block.cube || F.pages[st.page].cube);
-      const v = typeof it.v === 'function' ? it.v(a) : a.sum(it.m);
+      const td = timeDim(a.cube);
+      const sp = it.m && td ? spanInfo(a, td) : null;
+      let v, lbl = it.l, note = it.note || '';
+      if (typeof it.v === 'function') {
+        v = it.v(a);
+        if (it.agg && sp && sp.n > 1) lbl = it.l + ' \u00b7 ' + sp.n + (td === 'ym' ? '-mo total' : '-yr total');
+      }
+      else if (it.lt && td) {
+        const g = a.group(td, it.m, { sort: 'dim' });
+        v = g.length ? g[g.length - 1].v : 0;
+        if (sp) { lbl = it.l + ' \u00b7 ' + sp.last; if (!/latest/i.test(note)) note = 'Latest year in view' + (note ? ' \u00b7 ' + note : ''); }
+      } else {
+        v = a.sum(it.m);
+        if (sp && it.win !== false && sp.n > 1) {
+          lbl = it.l + ' \u00b7 ' + sp.n + (td === 'ym' ? '-mo total' : '-yr total');
+          if (!/\b(19|20)\d{2}\b/.test(note)) note = sp.range + (note ? ' \u00b7 ' + note : '');
+        }
+      }
       const txt = it.f === 'money' && Math.abs(v) >= 1e3 ? f(it.f)(v) : f(it.f || 'money')(v);
-      return '<div class="kpi" style="--c:' + (PAL[i % PAL.length]) + '"><i class="kic">' + svgi(it.icon || 'up', 18) + '</i><span class="kl">' + esc(it.l) + '</span><span class="kv"' + (isFinite(v) ? ' data-v="' + v + '" data-fmt="' + (it.f || 'money') + '"' : ' data-txt="1"') + '>' + txt + '</span><span class="ks">' + esc(it.note || '') + '</span></div>';
+      return '<div class="kpi" style="--c:' + (PAL[i % PAL.length]) + '"><i class="kic">' + svgi(it.icon || 'up', 18) + '</i><span class="kl">' + esc(lbl) + '</span><span class="kv"' + (isFinite(v) ? ' data-v="' + v + '" data-fmt="' + (it.f || 'money') + '"' : ' data-txt="1"') + '>' + txt + '</span><span class="ks">' + esc(note) + '</span></div>';
     }).join('') + '</div>';
   }
 
