@@ -330,6 +330,8 @@ CFG.pages = PAGES;
     int: (v) => v == null || !isFinite(v) ? '–' : Math.round(v).toLocaleString('en-US'),
     pct: (v) => v == null || !isFinite(v) ? '–' : (v * 100).toFixed(1) + '%',
     pct0: (v) => v == null || !isFinite(v) ? '–' : (v * 100).toFixed(0) + '%',
+    usd: (v) => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : Math.abs(v) >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : Math.abs(v) >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : Math.abs(v) >= 1e3 ? '$' + (v / 1e3).toFixed(0) + 'K' : '$' + Math.round(v).toLocaleString('en-US'),
+    usd2: (v) => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : Math.abs(v) >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : Math.abs(v) >= 1e6 ? '$' + (v / 1e6).toFixed(0) + 'M' : '$' + Math.round(v).toLocaleString('en-US'),
     dec1: (v) => v == null || !isFinite(v) ? '–' : v.toFixed(1),
     dec2: (v) => v == null || !isFinite(v) ? '–' : v.toFixed(2),
     raw: (v) => v == null ? '–' : typeof v === 'number' ? (isFinite(v) ? String(v) : '–') : String(v),
@@ -339,6 +341,7 @@ CFG.pages = PAGES;
   function dimLabel(dim, v) {
     if (dim === 'ym' && /^\d{4}-\d{2}$/.test(v)) return MN[+v.slice(5, 7) - 1] + " '" + v.slice(2, 4);
     if (dim === 'year') return String(v);
+    if (dim === 'fiscal') return 'FY' + (D.dims.fiscal[v] != null ? D.dims.fiscal[v] : v);
     return String(v);
   }
 
@@ -388,7 +391,7 @@ CFG.pages = PAGES;
         const p = posOf[dim], mp = mi[m], map = new Map();
         for (const r of rows) {
           const k = r[p];
-          if (o.only && k !== o.only) continue;
+          if (o.only != null && k !== o.only) continue;
           map.set(k, (map.get(k) || 0) + r[mp]);
         }
         let out = [...map.entries()].map(([k, v]) => ({ k, key: D.dims[dim][k], v }));
@@ -525,7 +528,7 @@ CFG.pages = PAGES;
       const a = it.cube ? A(it.cube) : A(block.cube || F.pages[st.page].cube);
       const v = typeof it.v === 'function' ? it.v(a) : a.sum(it.m);
       const txt = it.f === 'money' && Math.abs(v) >= 1e3 ? f(it.f)(v) : f(it.f || 'money')(v);
-      return '<div class="kpi" style="--c:' + (PAL[i % PAL.length]) + '"><i class="kic">' + svgi(it.icon || 'up', 18) + '</i><span class="kl">' + esc(it.l) + '</span><span class="kv" data-v="' + (isFinite(v) ? v : 0) + '" data-fmt="' + (it.f || 'money') + '">' + txt + '</span><span class="ks">' + esc(it.note || '') + '</span></div>';
+      return '<div class="kpi" style="--c:' + (PAL[i % PAL.length]) + '"><i class="kic">' + svgi(it.icon || 'up', 18) + '</i><span class="kl">' + esc(it.l) + '</span><span class="kv"' + (isFinite(v) ? ' data-v="' + v + '" data-fmt="' + (it.f || 'money') + '"' : ' data-txt="1"') + '>' + txt + '</span><span class="ks">' + esc(it.note || '') + '</span></div>';
     }).join('') + '</div>';
   }
 
@@ -666,7 +669,7 @@ CFG.pages = PAGES;
   }
 
   function countUp() {
-    const els = [].slice.call(wrap.querySelectorAll('.kv'));
+    const els = [].slice.call(wrap.querySelectorAll('.kv')).filter((el) => !el.dataset.txt);
     const exact = (el) => { el.textContent = f(el.dataset.fmt)(+el.dataset.v); };
     // The exact figure is in the DOM first, so a stalled animation can never leave a partial number on screen.
     els.forEach(exact);

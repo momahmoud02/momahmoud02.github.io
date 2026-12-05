@@ -386,6 +386,8 @@ function fmtMoney(v) {
     int: (v) => v == null || !isFinite(v) ? '–' : Math.round(v).toLocaleString('en-US'),
     pct: (v) => v == null || !isFinite(v) ? '–' : (v * 100).toFixed(1) + '%',
     pct0: (v) => v == null || !isFinite(v) ? '–' : (v * 100).toFixed(0) + '%',
+    usd: (v) => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : Math.abs(v) >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : Math.abs(v) >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : Math.abs(v) >= 1e3 ? '$' + (v / 1e3).toFixed(0) + 'K' : '$' + Math.round(v).toLocaleString('en-US'),
+    usd2: (v) => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : Math.abs(v) >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : Math.abs(v) >= 1e6 ? '$' + (v / 1e6).toFixed(0) + 'M' : '$' + Math.round(v).toLocaleString('en-US'),
     dec1: (v) => v == null || !isFinite(v) ? '–' : v.toFixed(1),
     dec2: (v) => v == null || !isFinite(v) ? '–' : v.toFixed(2),
     raw: (v) => v == null ? '–' : typeof v === 'number' ? (isFinite(v) ? String(v) : '–') : String(v),
@@ -395,6 +397,7 @@ function fmtMoney(v) {
   function dimLabel(dim, v) {
     if (dim === 'ym' && /^\d{4}-\d{2}$/.test(v)) return MN[+v.slice(5, 7) - 1] + " '" + v.slice(2, 4);
     if (dim === 'year') return String(v);
+    if (dim === 'fiscal') return 'FY' + (D.dims.fiscal[v] != null ? D.dims.fiscal[v] : v);
     return String(v);
   }
 
@@ -405,6 +408,7 @@ function fmtMoney(v) {
   try { const qp = new URLSearchParams(location.search); if (qp.get('p')) st.page = +qp.get('p'); } catch (e) {}
   F.filters.forEach((x) => { st.f[x.k] = -1; });
   const activeFilters = () => F.filters.filter((x) => st.f[x.k] !== -1);
+  const pageFilters = () => { const p = F.pages[st.page]; return p.filters ? F.filters.filter((x) => p.filters.indexOf(x.k) >= 0) : F.filters; };
 
   /* ---------- aggregation ---------- */
   let cache = {};
@@ -413,9 +417,11 @@ function fmtMoney(v) {
     if (cache[ck]) return cache[ck];
     const c = D.cubes[name];
     if (!c) return { cube: { d: [], m: [], r: [] }, rows: [], n: 0, tot: {}, sum: () => 0, ratio: () => 0, group: () => [], distinct: () => 0, setOf: () => new Set(), mi: {} };
-    const act = activeFilters().filter((x) => !skip || skip.indexOf(x.k) < 0);
     const posOf = {};
     c.d.forEach((d, i) => { posOf[d] = i; });
+    // a filter this cube cannot answer (no dimension, no derived code) is not applied rather than excluding every row
+    const act = activeFilters().filter((x) => !skip || skip.indexOf(x.k) < 0)
+      .filter((x) => (c.c && c.c[x.k]) || posOf[x.k] != null);
     const code = {};
     act.forEach((x) => { code[x.k] = c.c && c.c[x.k] ? c.c[x.k] : null; });
     const mi = {}; c.m.forEach((m, i) => { mi[m] = c.d.length + i; });
@@ -441,7 +447,7 @@ function fmtMoney(v) {
         const p = posOf[dim], mp = mi[m], map = new Map();
         for (const r of rows) {
           const k = r[p];
-          if (o.only && k !== o.only) continue;
+          if (o.only != null && k !== o.only) continue;
           map.set(k, (map.get(k) || 0) + r[mp]);
         }
         let out = [...map.entries()].map(([k, v]) => ({ k, key: D.dims[dim][k], v }));
@@ -459,7 +465,7 @@ function fmtMoney(v) {
 
   /* ---------- chart primitives ---------- */
   function lineChart(el, o) {
-    const w = el.clientWidth, h = el.clientHeight, pl = o.pl || 46, pr = 10, pt = 10, pb = 22;
+    const w = el.clientWidth, h = el.clientHeight, pl = o.pl || 46, pr = 26, pt = 10, pb = 22;
     const W = w - pl - pr, H = h - pt - pb;
     let max = 0, min = 0;
     o.series.forEach((s) => s.vals.forEach((v) => { if (v > max) max = v; if (v < min) min = v; }));
@@ -578,7 +584,7 @@ function fmtMoney(v) {
       const a = it.cube ? A(it.cube) : A(block.cube || F.pages[st.page].cube);
       const v = typeof it.v === 'function' ? it.v(a) : a.sum(it.m);
       const txt = it.f === 'money' && Math.abs(v) >= 1e3 ? f(it.f)(v) : f(it.f || 'money')(v);
-      return '<div class="kpi" style="--c:' + (PAL[i % PAL.length]) + '"><i class="kic">' + svgi(it.icon || 'up', 18) + '</i><span class="kl">' + esc(it.l) + '</span><span class="kv" data-v="' + (isFinite(v) ? v : 0) + '" data-fmt="' + (it.f || 'money') + '">' + txt + '</span><span class="ks">' + esc(it.note || '') + '</span></div>';
+      return '<div class="kpi" style="--c:' + (PAL[i % PAL.length]) + '"><i class="kic">' + svgi(it.icon || 'up', 18) + '</i><span class="kl">' + esc(it.l) + '</span><span class="kv"' + (isFinite(v) ? ' data-v="' + v + '" data-fmt="' + (it.f || 'money') + '"' : ' data-txt="1"') + '>' + txt + '</span><span class="ks">' + esc(it.note || '') + '</span></div>';
     }).join('') + '</div>';
   }
 
@@ -619,7 +625,7 @@ function fmtMoney(v) {
       block._draw = (el) => lineChart(el, { uid: ++uid, labels, series, fmt: fmtK });
       if (block.ly || block.series2) inner += '<div class="lg"><span><i style="background:' + C.a + '"></i>' + esc(block.legend || 'Current') + '</span><span><i style="background:rgba(255,255,255,.45)"></i>' + esc(block.series2 ? block.series2.label : (block.legend || 'Same period last year')) + '</span></div>';
     } else if (block.kind === 'col') {
-      const g = grouped(a, block, { top: block.top || 12, sort: block.sort || 'desc' });
+      const g = grouped(a, block, { top: block.top || 12, sort: block.dim === 'ym' ? 'dim' : (block.sort || 'desc') });
       const labels = g.map((x) => dimLabel(block.dim, x.key));
       inner = '<div class="cv" data-chart="col"></div>';
       block._draw = (el) => colChart(el, { labels, vals: g.map((x) => x.v), fmt: fmtK, colors: block.colors });
@@ -674,7 +680,7 @@ function fmtMoney(v) {
     const pg = F.pages;
     return '<aside class="rail"><div class="brand"><div class="logo">' + (B.logo || '') + '</div><div><b>' + esc(B.name) + '</b><span>' + esc(B.tag) + '</span></div></div>' +
       '<nav class="nav">' + pg.map((p, i) => '<button data-pg="' + i + '" class="' + (i === st.page ? 'on' : '') + '"><i>' + svgi(p.icon || 'home', 15) + '</i>' + esc(p.name) + '</button>').join('') + '</nav>' +
-      '<div class="sl"><h5>Filters</h5>' + F.filters.map((x) => '<label style="--c:' + (x.c || C.b) + '"><span class="fi">' + svgi(x.icon || 'tag', 15) + '</span><select data-f="' + x.k + '">' + x.opts.map((o, i) => '<option value="' + (i === 0 ? -1 : o.v) + '"' + (st.f[x.k] === (i === 0 ? -1 : o.v) ? ' selected' : '') + '>' + esc(o.l) + '</option>').join('') + '</select></label>').join('') +
+      '<div class="sl"><h5>Filters</h5>' + pageFilters().map((x) => '<label style="--c:' + (x.c || C.b) + '"><span class="fi">' + svgi(x.icon || 'tag', 15) + '</span><select data-f="' + x.k + '">' + x.opts.map((o, i) => '<option value="' + (i === 0 ? -1 : o.v) + '"' + (st.f[x.k] === (i === 0 ? -1 : o.v) ? ' selected' : '') + '>' + esc(o.l) + '</option>').join('') + '</select></label>').join('') +
       '<button class="rst" data-reset="1">' + svgi('rst', 14) + 'Reset filters</button></div>' +
       '<div class="me"><img src="' + (B.avatar || '') + '" alt=""><div><a href="' + (B.link || '#') + '" target="_blank" rel="noopener"><b>' + esc(B.owner) + '</b></a><span>' + esc(B.role) + '</span></div></div></aside>';
   }
@@ -719,7 +725,7 @@ function fmtMoney(v) {
   }
 
   function countUp() {
-    const els = [].slice.call(wrap.querySelectorAll('.kv'));
+    const els = [].slice.call(wrap.querySelectorAll('.kv')).filter((el) => !el.dataset.txt);
     const exact = (el) => { el.textContent = f(el.dataset.fmt)(+el.dataset.v); };
     // The exact figure is in the DOM first, so a stalled animation can never leave a partial number on screen.
     els.forEach(exact);
@@ -760,7 +766,7 @@ function fmtMoney(v) {
     const t = e.target.closest('[data-pg],[data-reset]');
     if (!t) return;
     if (t.dataset.reset) { F.filters.forEach((x) => { st.f[x.k] = -1; }); }
-    else if (t.dataset.pg !== undefined) st.page = +t.dataset.pg;
+    else if (t.dataset.pg !== undefined) { st.page = +t.dataset.pg; const pf = pageFilters(); F.filters.forEach((x) => { if (pf.indexOf(x) < 0) st.f[x.k] = -1; }); }
     render();
   });
   wrap.addEventListener('change', (e) => {
