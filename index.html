@@ -208,6 +208,7 @@ body.stage-lock{overflow:hidden}
 .stage{transition:opacity .7s var(--ease),transform 1s var(--ease);z-index:0}
 body.in-page .stage{pointer-events:none}
 body.in-page .ticket,body.in-page .desc,body.in-page .nav-case,body.in-page .hint,body.in-page .logo{opacity:0!important;visibility:hidden;pointer-events:none}
+body.rolled .hint,body.rolled .ticket,body.rolled .nav-case,body.rolled .logo{opacity:0!important;visibility:hidden;pointer-events:none}
 body.in-page .m-wordmark,body.in-page .m-script,body.in-page .m-badge{opacity:0!important;visibility:hidden;pointer-events:none}
 
 /* ---------- shell ---------- */
@@ -615,6 +616,7 @@ var P=[
  ['Amazon Financial Atlas','Finance · PBIP · 9 pages','Five years of audited Amazon financials as a Power BI (PBIP) report, nine pages, with a full data audit included.','amazon','amazon-financial-atlas','12-amazon.jpg'],
 ];
 var SITE='assets/work/';
+var DIM={'01-aman.jpg':[1600,900],'02-juhayna.jpg':[1351,761],'03-mtg.jpg':[1600,900],'04-aramco.jpg':[1600,900],'05-tmg.jpg':[1600,900],'06-apple.jpg':[1192,642],'07-mcdonalds.jpg':[1392,768],'08-microsoft.jpg':[1600,1138],'09-starbucks.jpg':[1197,667],'10-emirates.jpg':[1600,1130],'11-orange.jpg':[1600,900],'12-amazon.jpg':[1600,1000]};
 var FIT=[
   {h:920,t:'#f5f7f6',b:'#f5f7f6'},
   {h:848,t:'#ecf3f9',b:'#137db7'},
@@ -1267,7 +1269,7 @@ window.addEventListener('resize',layout);
     var nn=(p.n<10?'0':'')+p.n;
     return '<article class="card" style="transition-delay:'+((p.n-1)%2*70)+'ms">'+
       '<a class="shot" href="'+(p.gh||p.url)+'" target="_blank" rel="noopener" aria-label="'+p.title+' on GitHub">'+
-        '<img loading="lazy" alt="'+p.title+' dashboard" src="'+p.img+'">'+
+        '<img loading="lazy" decoding="async" alt="'+p.title+' dashboard" src="'+p.img+'" width="'+((DIM[p.img]||[1600,900])[0])+'" height="'+((DIM[p.img]||[1600,900])[1])+'">'+
         '<span class="live">GitHub ↗</span><span class="open">View repo ↗</span>'+
       '</a>'+
       '<div class="body">'+
@@ -1301,9 +1303,18 @@ if('IntersectionObserver' in window){
       var span=max-window.innerHeight;
       bar.style.width=(span>0?Math.max(0,Math.min(1,y/span))*100:0)+'%';
     };
-    window.addEventListener('scroll',upd,{passive:true});
-    window.addEventListener('resize',upd);
-    upd();
+    var sweep=function(){
+      var vh=window.innerHeight;
+      var left=document.querySelectorAll('.rev:not(.in)');
+      for(var i=0;i<left.length;i++){
+        var r=left[i].getBoundingClientRect();
+        if(r.top<vh*0.94&&r.bottom>0)left[i].classList.add('in');
+      }
+      if(window.scrollY>60)document.body.classList.add('rolled');
+    };
+    window.addEventListener('scroll',function(){upd();sweep();},{passive:true});
+    window.addEventListener('resize',function(){upd();sweep();});
+    upd();sweep();
   }
   var nums=[].slice.call(document.querySelectorAll('[data-count]'));
   if(!nums.length)return;
