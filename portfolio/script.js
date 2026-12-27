@@ -101,13 +101,14 @@
   function runCount(el) {
     var target = parseInt(el.getAttribute('data-count'), 10);
     if (!target) return;
-    if (reduce) { el.textContent = String(target); return; }
+    var suf = el.getAttribute('data-suffix') || '';
+    if (reduce) { el.textContent = String(target) + suf; return; }
     var start = null, dur = 1150;
     function step(ts) {
       if (start === null) start = ts;
       var p = Math.min((ts - start) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = String(Math.round(target * eased));
+      el.textContent = String(Math.round(target * eased)) + suf;
       if (p < 1) requestAnimationFrame(step);
     }
     el.textContent = '0';
