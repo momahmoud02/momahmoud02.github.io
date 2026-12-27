@@ -90,6 +90,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .screen .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:2;pointer-events:none}
 .screen-hit{position:absolute;left:275.6px;top:106.9px;width:888.8px;height:590.6px;z-index:9;cursor:pointer;display:none}
 .frame.m-case .screen-hit{display:block}
+.screen-hit::after{content:'GitHub ↗';position:absolute;right:14px;bottom:14px;padding:8px 13px;border-radius:999px;background:rgba(11,47,32,.93);color:#eaf6ef;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .3s}
+.screen-hit:hover::after{opacity:1}
 
 /* ---------- viewport UI ---------- */
 .ui{position:fixed;inset:0;z-index:20;pointer-events:none}
@@ -260,11 +262,11 @@ body.in-page .prog{opacity:1}
 @keyframes tk{to{transform:translateX(-50%)}}
 
 /* ---------- 02 work ---------- */
-.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,30px);margin-top:clamp(34px,4.4vw,54px)}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,30px);margin-top:clamp(34px,4.4vw,54px);align-items:start}
 .card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid rgba(11,47,32,.1);border-radius:16px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s}
 .card:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(11,47,32,.17);border-color:rgba(26,90,64,.32)}
-.card .shot{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#eaf1ed;box-shadow:inset 0 0 0 1px rgba(11,47,32,.07)}
-.card .shot img{width:100%;height:100%;object-fit:contain;object-position:center center;display:block;transition:transform .9s var(--ease)}
+.card .shot{position:relative;display:block;overflow:hidden;background:#eaf1ed}
+.card .shot img{width:100%;height:auto;display:block;transition:transform .9s var(--ease)}
 .card:hover .shot img{transform:scale(1.05)}
 .card .shot::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,47,32,0) 45%,rgba(11,47,32,.5) 100%);opacity:0;transition:opacity .5s}
 .card:hover .shot::after{opacity:1}
@@ -336,8 +338,6 @@ body.in-page .prog{opacity:1}
 /* the case screen holds live dashboards */
 .cv{position:absolute;inset:0;opacity:0;background:#0b0f0d;overflow:hidden}
 .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block}
-.cv iframe{position:absolute;left:0;top:0;width:1440px;height:1000px;border:0;background:#fff;opacity:0;transform-origin:0 0;transition:opacity .45s ease}
-.cv.live iframe{opacity:1}
 .cv.live img{opacity:0}
 
 /* ---------- reveal ---------- */
@@ -404,12 +404,12 @@ body.in-page .ticket,body.in-page .desc,body.in-page .nav-case,body.in-page .hin
     <div class="script pre">data-analyst</div>
     <img class="caseplate" alt="" draggable="false">
     <div class="screen">
-      <div class="cv" data-i="0"><img alt=""><iframe title="Dashboard preview" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
-      <div class="cv" data-i="1"><img alt=""><iframe title="Dashboard preview" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
-      <div class="cv" data-i="2"><img alt=""><iframe title="Dashboard preview" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+      <div class="cv" data-i="0"><img alt=""></div>
+      <div class="cv" data-i="1"><img alt=""></div>
+      <div class="cv" data-i="2"><img alt=""></div>
       <div class="flash"></div>
     </div>
-    <div class="screen-hit"></div>
+    <a class="screen-hit" target="_blank" rel="noopener" aria-label="Open this project on GitHub"></a>
   </div>
 </div>
 
@@ -929,28 +929,15 @@ function dive(){
 }
 
 /* ---------- case mode ---------- */
-function fitFrame(fr,f){
-  var H=f.h;
-  fr.style.height=H+'px';
-  var k=Math.min(888.8/1440,590.6/H);
-  fr.style.transform='translate('+((888.8-1440*k)/2)+'px,'+((590.6-H*k)/2)+'px) scale('+k+')';
-}
 function showOnly(i){
   var slot=vids[i%vids.length],p=PROJECTS[i],f=FIT[i%FIT.length];
   vids.forEach(function(v){v.style.opacity='0';});
-  var img=slot.querySelector('img'),fr=slot.querySelector('iframe');
+  var img=slot.querySelector('img');
+  if(screenHit)screenHit.href=p.gh||p.url;
+  slot.classList.remove('live');
   slot.style.background='linear-gradient('+f.t+','+f.b+')';
   if(img.getAttribute('src')!==p.img)img.src=p.img;
-  fitFrame(fr,f);
-  if(slot.dataset.p!==String(i)){
-    slot.dataset.p=String(i);
-    slot.classList.remove('live');
-    fr.onload=function(){
-      try{fitFrame(fr,f);}catch(e){}
-      slot.classList.add('live');
-    };
-    fr.src=p.url;
-  }
+  slot.dataset.p=String(i);
   slot.style.opacity='1';
 }
 function preloadSlot(i){
@@ -1063,14 +1050,23 @@ function swapTo(n){
   setTimeout(function(){busy=false;},D(520));
 }
 
+var lastStep=0;
+function stepAllowed(){
+  var t=Date.now();
+  if(t-lastStep<260)return false;
+  lastStep=t;
+  return true;
+}
 function nextCase(){
   if(mode!=='case')return;
+  if(!stepAllowed())return;
   if(caseIdx===PROJECTS.length-1){enterPage();return;}
   swapTo(caseIdx+1);
 }
 
 function prevCase(){
   if(mode!=='case')return;
+  if(!stepAllowed())return;
   if(caseIdx===0){toHero();return;}
   swapTo(caseIdx-1);
 }
@@ -1144,16 +1140,25 @@ function goWork(){
 }
 
 /* ---------- input ---------- */
-var wheelLock=0;
+var wheelLock=0,wAccum=0,wLastWheel=0,wUsed=false;
 window.addEventListener('wheel',function(e){
   if(mode==='page')return;
   e.preventDefault();
-  if(busy)return;
+  var now=Date.now();
   if(mode==='hero'){
-    if(e.deltaY>=18&&Date.now()>wheelLock){wheelLock=Date.now()+900;toCase();}
-  }else if(mode==='case'){
-    if(Math.abs(e.deltaY)<18)return;
-    if(e.deltaY>0)nextCase();else prevCase();
+    if(busy)return;
+    if(e.deltaY>=18&&now>wheelLock){wheelLock=now+900;toCase();}
+    return;
+  }
+  if(mode!=='case')return;
+  if(now-wLastWheel>250){wAccum=0;wUsed=false;}
+  wLastWheel=now;
+  if(wUsed||now<wheelLock)return;
+  wAccum+=e.deltaY;
+  if(Math.abs(wAccum)>=50){
+    wUsed=true;
+    wheelLock=now+700;
+    if(wAccum>0)nextCase();else prevCase();
   }
 },{passive:false});
 
@@ -1220,7 +1225,7 @@ document.querySelector('.t1').addEventListener('click',function(e){e.preventDefa
   } else e.preventDefault();
 });});
 logo.addEventListener('click',function(){if(mode==='page')backToStudio();else if(mode==='case')toHero();});
-screenHit.addEventListener('click',function(){nextCase();});
+
 nextBtn.addEventListener('click',function(){nextCase();});
 prevBtn.addEventListener('click',function(){prevCase();});
 
@@ -1252,9 +1257,9 @@ window.addEventListener('resize',layout);
   grid.innerHTML=PROJECTS.map(function(p){
     var nn=(p.n<10?'0':'')+p.n;
     return '<article class="card" style="transition-delay:'+((p.n-1)%2*70)+'ms">'+
-      '<a class="shot" href="'+p.url+'" target="_blank" rel="noopener">'+
+      '<a class="shot" href="'+(p.gh||p.url)+'" target="_blank" rel="noopener" aria-label="'+p.title+' on GitHub">'+
         '<img loading="lazy" alt="'+p.title+' dashboard" src="'+p.img+'">'+
-        '<span class="live">live</span><span class="open">Open dashboard ↗</span>'+
+        '<span class="live">GitHub ↗</span><span class="open">View repo ↗</span>'+
       '</a>'+
       '<div class="body">'+
         '<div class="num">'+nn+' / 12</div>'+
