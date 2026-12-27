@@ -116,6 +116,9 @@ body.is-case .hint,body.busy .hint{visibility:hidden}
 .ticket h2{margin:0;font-family:'Anton',sans-serif;font-weight:400;font-size:calc(50 * var(--n));line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--ink)}
 .ticket .rows{margin-top:calc(8 * var(--n))}
 .ticket .rows div{text-align:right;font-weight:700;font-size:calc(12 * var(--n));letter-spacing:.02em;padding:calc(4 * var(--n)) 0 calc(3 * var(--n));border-bottom:1.5px dotted #2a2a2a;color:var(--ink)}
+.ticket .tgh{position:absolute;left:calc(44 * var(--n));bottom:calc(14 * var(--n));display:inline-flex;align-items:center;gap:calc(6 * var(--n));font-family:'Inter Tight',sans-serif;font-weight:800;font-size:calc(11 * var(--n));letter-spacing:.13em;text-transform:uppercase;color:#12513a;text-decoration:none;border-bottom:1.5px solid rgba(18,81,58,.3);padding-bottom:calc(2 * var(--n));transition:color .25s,border-color .25s}
+.ticket .tgh:hover{color:#0b2f20;border-color:#0b2f20}
+.ticket .tgh svg{width:calc(11 * var(--n));height:calc(11 * var(--n));display:block;stroke:currentColor}
 .punch{position:absolute;width:calc(21 * var(--n));height:calc(21 * var(--n));border-radius:50%;background:var(--green-800);box-shadow:inset 0 calc(2 * var(--n)) calc(3 * var(--n)) rgba(0,0,0,.35)}
 .punch.a{left:calc(12 * var(--n));top:calc(12 * var(--n))}
 .punch.b{right:calc(12 * var(--n));top:calc(12 * var(--n))}
@@ -171,6 +174,8 @@ body.is-case .nav-case.prev.dim{opacity:.45}
   .ticket{left:0;right:0;margin:0 auto;top:62px;width:min(86vw,360px);height:auto;padding:22px 26px 16px 36px;transform-origin:50% 0}
   .ticket h2{font-size:38px}
   .ticket .rows div{font-size:11px}
+  .ticket .tgh{position:static;display:inline-flex;margin-top:12px;font-size:11px;letter-spacing:.1em;border-bottom-width:1px;padding-bottom:2px}
+  .ticket .tgh svg{width:11px;height:11px}
   .punch{width:15px;height:15px}
   .desc{left:0;right:0;margin:0 auto;top:calc(62px + var(--th,0px) + 18px);width:min(86vw,360px)}
   .desc .k{font-size:15px}
@@ -550,6 +555,7 @@ body.in-page .ticket,body.in-page .desc,body.in-page .nav-case,body.in-page .hin
     <span class="punch a"></span><span class="punch b"></span><span class="punch c"></span><span class="punch d"></span>
     <h2></h2>
     <div class="rows"><div></div><div></div><div></div></div>
+    <a class="tgh" href="https://github.com/momahmoud02" target="_blank" rel="noopener" aria-label="open this project on GitHub">GitHub <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   </div>
 
   <div class="desc">
@@ -585,17 +591,17 @@ var A={
 
 var P=[
  ['Aman Pharmacies','Retail · Pharmacy · FY2025','Eight pages for ten branches: sales and margin, branch performance, products and categories, stockouts, suppliers, customers and returns, January to December 2025. Built on a synthetic dataset.','aman-pharmacies-report-2025','aman-pharmacies-report-2025','01-aman.jpg'],
- ['Juhayna Studio','FMCG · Egypt','Nine-page Power BI portfolio for the Egyptian food and beverage brand, built on a disclosed hybrid sample dataset.','juhayna',null,'02-juhayna.jpg'],
+ ['Juhayna Studio','FMCG · Egypt','Nine-page Power BI portfolio for the Egyptian food and beverage brand, built on a disclosed hybrid sample dataset.','juhayna','juhayna-studio','02-juhayna.jpg'],
  ['MTG Holding','Group reporting · FY2024-FY2025','Five pages for a diversified Egyptian group: revenue, business units, revenue mix, operations and people, budget and projects. Built on a sample dataset.','MTG','MTG','03-mtg.jpg'],
  ['Saudi Aramco Operations','Energy · HSE · 12 assets','Six-page operations dashboard for oil and gas: production, maintenance, HSE, emissions and financials across 12 assets, 2022-2025, with five filters. Built on a simulated dataset.','aramco','saudi-aramco-operations-sustainability','04-aramco.jpg'],
  ['TMG Portfolio Intelligence','Real estate · 12 communities','Seven pages on a twelve-community property portfolio: contracted value, collections, delivery against plan, and a 3D city of projects you can rotate, with filters that hold across pages. Sample dataset.','TMG','TMG','05-tmg.jpg'],
- ['Apple Revenue Atlas','Finance · 13 markets','Executive Power BI dashboard for Apple FY2021-FY2025, with a custom 3D revenue globe across 13 markets and 5 regions.','apple',null,'06-apple.jpg'],
- ["McDonald's Store Economics",'Finance · Store network','FY2021-FY2025 store economics: network growth from 40,031 to 45,356 restaurants, tied to franchise margins and cash flow.','mcdonalds',null,'07-mcdonalds.jpg'],
- ['Microsoft Financial Analysis','Finance · Statements','FY2021-FY2025 analysis of the income statement, balance sheet and cash flow, with DAX variance and margin measures.','microsoft',null,'08-microsoft.jpg'],
- ['Starbucks Global Analytics','Finance · Operations','FY2021-FY2026 executive dashboard combining reported financials with a 60-store operations sample on a star-schema model.','starbucks',null,'09-starbucks.jpg'],
+ ['Apple Revenue Atlas','Finance · 13 markets','Executive Power BI dashboard for Apple FY2021-FY2025, with a custom 3D revenue globe across 13 markets and 5 regions.','apple','apple-revenue-atlas','06-apple.jpg'],
+ ["McDonald's Store Economics",'Finance · Store network','FY2021-FY2025 store economics: network growth from 40,031 to 45,356 restaurants, tied to franchise margins and cash flow.','mcdonalds','McDonalds-Store-Economics','07-mcdonalds.jpg'],
+ ['Microsoft Financial Analysis','Finance · Statements','FY2021-FY2025 analysis of the income statement, balance sheet and cash flow, with DAX variance and margin measures.','microsoft','microsoft-financial-analysis','08-microsoft.jpg'],
+ ['Starbucks Global Analytics','Finance · Operations','FY2021-FY2026 executive dashboard combining reported financials with a 60-store operations sample on a star-schema model.','starbucks','starbucks-global-analytics','09-starbucks.jpg'],
  ['Emirates Aviation Intelligence','Aviation · 2021-2025','Aviation dashboard for 2021-2025 covering flights, fleet maintenance and passenger satisfaction, with a route map and four filters. Built on a synthetic dataset.','emirates','emirates-aviation-intelligence','10-emirates.jpg'],
  ['Orange Egypt Analytics','Telecom · Customers & network','Five-page telecom dashboard on customers, revenue, churn, network quality, recharges and complaints, with three filters. Built on a synthetic dataset.','orange','orange-egypt-customer-network-analytics','11-orange.jpg'],
- ['Amazon Financial Atlas','Finance · PBIP · 9 pages','Five years of audited Amazon financials as a Power BI (PBIP) report, nine pages, with a full data audit included.','amazon',null,'12-amazon.jpg']
+ ['Amazon Financial Atlas','Finance · PBIP · 9 pages','Five years of audited Amazon financials as a Power BI (PBIP) report, nine pages, with a full data audit included.','amazon','amazon-financial-atlas','12-amazon.jpg']
 ];
 var SITE='assets/work/';
 var PROJECTS=P.map(function(r,i){
@@ -631,6 +637,8 @@ var hint=document.querySelector('.hint');
 var ticket=document.querySelector('.ticket');
 var ticketTitle=ticket.querySelector('h2');
 var ticketRows=[].slice.call(ticket.querySelectorAll('.rows div'));
+var ticketGh=ticket.querySelector('.tgh');
+ticketGh.addEventListener('click',function(e){e.stopPropagation();});
 var desc=document.querySelector('.desc');
 var descK=desc.querySelector('.k');
 var descP=desc.querySelector('p');
@@ -940,6 +948,8 @@ function fillCase(i){
   ticketTitle.textContent=c.title;
   fitTitle(c.title);
   ticketRows.forEach(function(el,k){el.textContent=c.rows[k]||'';});
+  ticketGh.href=c.gh||'https://github.com/momahmoud02';
+  ticketGh.style.display=c.gh?'':'none';
   descK.textContent=c.key;
   descP.textContent=c.text;
   descNum.textContent=('0'+(i+1)).slice(-2)+' / '+('0'+CASES.length).slice(-2);
