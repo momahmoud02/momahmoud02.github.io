@@ -248,12 +248,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   max-width:44vw;
   z-index:2;
   pointer-events:none;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 4.5%,#000 97%,transparent 100%);
-  mask-image:linear-gradient(to bottom,transparent 0,#000 4.5%,#000 97%,transparent 100%);
+}
+.hero-bloom{
+  position:absolute;left:51.5%;bottom:-6%;
+  width:min(64vw,780px);aspect-ratio:1;
+  transform:translateX(-50%);
+  z-index:0;pointer-events:none;
+  background:radial-gradient(circle, rgba(186,152,255,.30) 0%, rgba(146,101,255,.19) 38%, rgba(124,77,255,.06) 62%, rgba(124,77,255,0) 76%);
+  filter:blur(26px);
 }
 .hero-portrait img{
   height:100%;width:auto;
-  filter:saturate(1.04) contrast(1.03);
+  filter:saturate(1.03) contrast(1.02);
 }
 .hero-role{
   position:absolute;right:0;top:calc(27% + var(--name-size, 9.4vw) * .78);
@@ -407,8 +413,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:var(--panel);
   color:#fff;
   padding:clamp(24px,3.2vw,52px);
-  min-height:clamp(430px,58vh,580px);
-  display:flex;flex-direction:column;
+  min-height:clamp(420px,52vh,540px);
+  display:flex;flex-direction:column;justify-content:center;
+  gap:clamp(18px,1.9vw,26px);
   box-shadow:0 40px 80px -60px rgba(20,8,60,.8);
 }
 .panel::before{
@@ -416,7 +423,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:radial-gradient(80% 60% at 85% 10%, color-mix(in srgb, var(--accent) 26%, transparent) 0%, transparent 62%);
   opacity:.55;
 }
-.panel-top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(16px,3vw,48px)}
+.panel-top{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .panel-idx{
   position:absolute;top:-2px;left:0;
   font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;
@@ -430,15 +437,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .panel-cat{
   font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
   color:color-mix(in srgb, var(--accent) 82%, #fff);
-  text-align:right;max-width:18ch;line-height:1.7;padding-top:4px;flex-shrink:0;
+  text-align:left;max-width:100%;line-height:1.7;padding-top:0;flex-shrink:0;
 }
 .panel-desc{
   position:relative;z-index:3;
-  margin-top:auto;padding-top:24px;
+  margin-top:0;padding-top:0;
   max-width:44ch;font-size:clamp(13.5px,.98vw,15px);line-height:1.6;
   color:rgba(255,255,255,.74);
 }
-.panel-links{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.panel-links{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:8px;margin-top:0}
 .plink{
   display:inline-flex;align-items:center;gap:8px;
   height:40px;padding:0 18px;border-radius:100px;
@@ -452,9 +459,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .plink-ghost:hover{background:rgba(255,255,255,.18)}
 
 .panel-shot{
-  position:absolute;right:clamp(-30px,-1vw,0px);top:25%;
+  position:absolute;right:clamp(-30px,-1vw,0px);top:50%;
   width:min(54%,700px);z-index:2;margin:0;
-  transform:rotate(-3deg) translate3d(0,0,0);
+  transform:translateY(-50%) rotate(-3deg) translate3d(0,0,0);
   transition:transform .7s var(--ease);
   will-change:transform;
 }
@@ -462,7 +469,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   width:100%;height:auto;border-radius:14px;
   box-shadow:0 50px 90px -40px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.10);
 }
-.panel:hover .panel-shot{transform:rotate(-1.4deg) scale(1.015)}
+.panel:hover .panel-shot{transform:translateY(-50%) rotate(-1.4deg) scale(1.015)}
 .panel:last-child{margin-bottom:0}
 
 /* ============================================================
@@ -633,6 +640,9 @@ html.no-anim .blob,html.no-anim .marquee-track{animation:none!important}
     position:relative;left:auto;bottom:auto;transform:none;
     height:auto;width:min(74vw,340px);max-width:none;z-index:2;
     order:1;
+  }
+  .hero-bloom{
+    left:50%;bottom:auto;top:-4%;width:min(96vw,440px);
   }
   .hero-portrait img{width:100%;height:auto}
   .hero-name{
